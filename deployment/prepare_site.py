@@ -26,11 +26,23 @@ code=code[:start]+''' const chunks=await Promise.all('''+json.dumps(parts)+'''.m
 '''+code[end:]
 needle='createCubivore({wasmMemory,'
 assert needle in code
-code=code.replace(needle,'''const compressedWasm=new Uint8Array(await (await fetch('./cubivore.wasm.gz')).arrayBuffer());
-const wasmBinary=(compressedWasm[0]===0x1f && compressedWasm[1]===0x8b)
- ?new Uint8Array(await new Response(new Blob([compressedWasm]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
- :compressedWasm;
-createCubivore({wasmMemory,wasmBinary,''')
+code=code.replace(needle,'''const wasmModule=await (async()=>{
+ const response=await fetch('./cubivore.wasm.gz',{cache:'no-cache'});
+ if(!response.ok)throw Error('The compiled game could not be downloaded (HTTP '+response.status+').');
+ const packed=new Uint8Array(await response.arrayBuffer());
+ const bytes=(packed[0]===0x1f && packed[1]===0x8b)
+  ?new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+  :packed;
+ if(bytes.length<8 || bytes[0]!==0 || bytes[1]!==0x61 || bytes[2]!==0x73 || bytes[3]!==0x6d ||
+    bytes[4]!==1 || bytes[5]!==0 || bytes[6]!==0 || bytes[7]!==0)
+  throw Error('The hosted game file is not WebAssembly. Reload the signed-in player and try again.');
+ return WebAssembly.compile(bytes);
+})().catch(error=>{post({t:'fatal',s:error.message||String(error)});throw error;});
+createCubivore({wasmMemory,instantiateWasm(imports,receive){
+ const instance=new WebAssembly.Instance(wasmModule,imports);
+ receive(instance,wasmModule);
+ return instance.exports;
+},''')
 worker.unlink();worker.write_text(code)
 for f in site.rglob('*'):
  if f.is_file() and f.stat().st_size>25*1024*1024:raise SystemExit(f'Oversized static asset: {f}')
