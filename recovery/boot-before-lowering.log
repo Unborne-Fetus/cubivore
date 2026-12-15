@@ -1,0 +1,3 @@
+Instruction address: 8013f040
+CUBIVORE BOOT BLOCKED: interpreter fallback prohibited=0x7c70faa6 pc=0x8013f040 lr=0x8013ded0 timebase=2
+Running recovered Cubivore C. Instruction fallback is prohibited.

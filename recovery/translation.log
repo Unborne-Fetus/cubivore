@@ -1,0 +1,42 @@
+=== DOL Info ===
+entry point: 0x80003140
+game: GameCube DOL
+BSS: 0x803502C0 (0x1AC580 bytes)
+
+text sections:
+  [0] file:0x00000100 -> addr:0x80003100  size:0x00002520
+  [1] file:0x00002620 -> addr:0x80006860  size:0x001B3380
+data sections:
+  [0] file:0x001B59A0 -> addr:0x80005620  size:0x00000740
+  [1] file:0x001B60E0 -> addr:0x80005D60  size:0x00000B00
+  [2] file:0x001B6BE0 -> addr:0x801B9BE0  size:0x0003F440
+  [3] file:0x001F6020 -> addr:0x801F9020  size:0x00000020
+  [4] file:0x001F6040 -> addr:0x801F9040  size:0x00000020
+  [5] file:0x001F6060 -> addr:0x801F9060  size:0x0001D4C0
+  [6] file:0x00213520 -> addr:0x80216520  size:0x00133920
+  [7] file:0x00346E40 -> addr:0x80349E40  size:0x00006480
+  [8] file:0x0034D2C0 -> addr:0x80350300  size:0x000020C0
+cpu: Gekko (GameCube)
+
+writing output to: /workspace/scratch/cubivore-generated/generated/generated.c
+decoding text[0]: 2376 instructions at 0x80003100
+  2376 decoded, 735 known, 1641 embedded data, 0 unknown
+  writing 1 chunks with 1 job
+decoding text[1]: 445664 instructions at 0x80006860
+  445664 decoded, 445662 known, 2 embedded data, 0 unknown
+  writing 109 chunks with 4 jobs
+warning: this DOL may patch executable memory at runtime. generated code many need additional patches
+  possible patching instructions:
+    0x80003390-0x80003390
+    0x80003604-0x80003604
+    0x80134CDC-0x80134CDC
+    0x8013DBF8-0x8013DBF8
+    0x8013DD44-0x8013DD44
+    0x8013F028-0x8013F028
+    0x80148F48-0x80148F48
+    0x80148F84-0x80148F84
+    ...
+  full list: /workspace/scratch/cubivore-generated/generated/generated_smc.txt
+done!
+  header: /workspace/scratch/cubivore-generated/generated/generated.h
+  chunks: /workspace/scratch/cubivore-generated/generated/chunks (110 files)

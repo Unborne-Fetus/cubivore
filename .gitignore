@@ -1,0 +1,12 @@
+/build/
+/dist/
+/test-results/
+/assets/
+*.rvz
+*.iso
+*.gcm
+*.dol
+*.elf
+*.raw
+*.gci
+__pycache__/

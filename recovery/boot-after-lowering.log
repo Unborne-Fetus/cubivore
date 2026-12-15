@@ -1,0 +1,3 @@
+Write width: 4 value: 0xf0
+CUBIVORE BOOT BLOCKED: unimplemented hardware write=0xcc003004 pc=0x80140170 lr=0x80140154 timebase=44575
+Running recovered Cubivore C. Instruction fallback is prohibited.

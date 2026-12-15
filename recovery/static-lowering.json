@@ -1,0 +1,1474 @@
+{
+  "sites": [
+    {
+      "pc": "0x80003388",
+      "expected_word": "0x7c00286c",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x80003388u);"
+    },
+    {
+      "pc": "0x80003390",
+      "expected_word": "0x7c002fac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x80003390u);"
+    },
+    {
+      "pc": "0x800035fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800035FCu);"
+    },
+    {
+      "pc": "0x80003604",
+      "expected_word": "0x7c0017ac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[2], 0x80003604u);"
+    },
+    {
+      "pc": "0x80003608",
+      "expected_word": "0x7c5302a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 19, 0x80003608u);"
+    },
+    {
+      "pc": "0x8000360c",
+      "expected_word": "0x7c0013ac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[2], 0x8000360Cu);"
+    },
+    {
+      "pc": "0x80003610",
+      "expected_word": "0x7c5142a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80003610u);"
+    },
+    {
+      "pc": "0x80003614",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003614u);"
+    },
+    {
+      "pc": "0x80003618",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003618u);"
+    },
+    {
+      "pc": "0x8000361c",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x8000361Cu);"
+    },
+    {
+      "pc": "0x800036fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800036FCu);"
+    },
+    {
+      "pc": "0x80003700",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003700u);"
+    },
+    {
+      "pc": "0x80003704",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003704u);"
+    },
+    {
+      "pc": "0x800037fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800037FCu);"
+    },
+    {
+      "pc": "0x80003800",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003800u);"
+    },
+    {
+      "pc": "0x80003804",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003804u);"
+    },
+    {
+      "pc": "0x800038fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800038FCu);"
+    },
+    {
+      "pc": "0x80003900",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003900u);"
+    },
+    {
+      "pc": "0x80003904",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003904u);"
+    },
+    {
+      "pc": "0x800039fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800039FCu);"
+    },
+    {
+      "pc": "0x80003a00",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003A00u);"
+    },
+    {
+      "pc": "0x80003a04",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003A04u);"
+    },
+    {
+      "pc": "0x80003afc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003AFCu);"
+    },
+    {
+      "pc": "0x80003b00",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003B00u);"
+    },
+    {
+      "pc": "0x80003b04",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003B04u);"
+    },
+    {
+      "pc": "0x80003bfc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003BFCu);"
+    },
+    {
+      "pc": "0x80003c00",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003C00u);"
+    },
+    {
+      "pc": "0x80003c04",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003C04u);"
+    },
+    {
+      "pc": "0x80003cfc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003CFCu);"
+    },
+    {
+      "pc": "0x80003d00",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003D00u);"
+    },
+    {
+      "pc": "0x80003d04",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003D04u);"
+    },
+    {
+      "pc": "0x80003ffc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003FFCu);"
+    },
+    {
+      "pc": "0x80004000",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004000u);"
+    },
+    {
+      "pc": "0x80004004",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004004u);"
+    },
+    {
+      "pc": "0x800040fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800040FCu);"
+    },
+    {
+      "pc": "0x80004100",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004100u);"
+    },
+    {
+      "pc": "0x80004104",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004104u);"
+    },
+    {
+      "pc": "0x800041fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800041FCu);"
+    },
+    {
+      "pc": "0x80004200",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004200u);"
+    },
+    {
+      "pc": "0x80004204",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004204u);"
+    },
+    {
+      "pc": "0x8000431c",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x8000431Cu);"
+    },
+    {
+      "pc": "0x80004320",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004320u);"
+    },
+    {
+      "pc": "0x80004324",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004324u);"
+    },
+    {
+      "pc": "0x80004350",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004350u);"
+    },
+    {
+      "pc": "0x80004354",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004354u);"
+    },
+    {
+      "pc": "0x80004358",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004358u);"
+    },
+    {
+      "pc": "0x800043fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800043FCu);"
+    },
+    {
+      "pc": "0x80004404",
+      "expected_word": "0x7c5243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004404u);"
+    },
+    {
+      "pc": "0x80004428",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004428u);"
+    },
+    {
+      "pc": "0x8000442c",
+      "expected_word": "0x7c5242a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000442Cu);"
+    },
+    {
+      "pc": "0x80004434",
+      "expected_word": "0x7c5142a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004434u);"
+    },
+    {
+      "pc": "0x80004438",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004438u);"
+    },
+    {
+      "pc": "0x8000443c",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000443Cu);"
+    },
+    {
+      "pc": "0x80004440",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004440u);"
+    },
+    {
+      "pc": "0x800044fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800044FCu);"
+    },
+    {
+      "pc": "0x80004504",
+      "expected_word": "0x7c5243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004504u);"
+    },
+    {
+      "pc": "0x80004528",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004528u);"
+    },
+    {
+      "pc": "0x8000452c",
+      "expected_word": "0x7c5242a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000452Cu);"
+    },
+    {
+      "pc": "0x80004534",
+      "expected_word": "0x7c5142a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004534u);"
+    },
+    {
+      "pc": "0x80004538",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004538u);"
+    },
+    {
+      "pc": "0x8000453c",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000453Cu);"
+    },
+    {
+      "pc": "0x80004540",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004540u);"
+    },
+    {
+      "pc": "0x800045fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800045FCu);"
+    },
+    {
+      "pc": "0x80004604",
+      "expected_word": "0x7c5243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004604u);"
+    },
+    {
+      "pc": "0x80004628",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004628u);"
+    },
+    {
+      "pc": "0x8000462c",
+      "expected_word": "0x7c5242a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000462Cu);"
+    },
+    {
+      "pc": "0x80004634",
+      "expected_word": "0x7c5142a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004634u);"
+    },
+    {
+      "pc": "0x80004638",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004638u);"
+    },
+    {
+      "pc": "0x8000463c",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000463Cu);"
+    },
+    {
+      "pc": "0x80004640",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004640u);"
+    },
+    {
+      "pc": "0x800046fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800046FCu);"
+    },
+    {
+      "pc": "0x80004700",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004700u);"
+    },
+    {
+      "pc": "0x80004704",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004704u);"
+    },
+    {
+      "pc": "0x800047fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800047FCu);"
+    },
+    {
+      "pc": "0x80004800",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004800u);"
+    },
+    {
+      "pc": "0x80004804",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004804u);"
+    },
+    {
+      "pc": "0x800049fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800049FCu);"
+    },
+    {
+      "pc": "0x80004a00",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004A00u);"
+    },
+    {
+      "pc": "0x80004a04",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004A04u);"
+    },
+    {
+      "pc": "0x80004afc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004AFCu);"
+    },
+    {
+      "pc": "0x80004b00",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004B00u);"
+    },
+    {
+      "pc": "0x80004b04",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004B04u);"
+    },
+    {
+      "pc": "0x80004ffc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004FFCu);"
+    },
+    {
+      "pc": "0x80005000",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005000u);"
+    },
+    {
+      "pc": "0x80005004",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005004u);"
+    },
+    {
+      "pc": "0x800050fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800050FCu);"
+    },
+    {
+      "pc": "0x80005100",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005100u);"
+    },
+    {
+      "pc": "0x80005104",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005104u);"
+    },
+    {
+      "pc": "0x800051fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800051FCu);"
+    },
+    {
+      "pc": "0x80005200",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005200u);"
+    },
+    {
+      "pc": "0x80005204",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005204u);"
+    },
+    {
+      "pc": "0x800052fc",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800052FCu);"
+    },
+    {
+      "pc": "0x80005300",
+      "expected_word": "0x7c7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005300u);"
+    },
+    {
+      "pc": "0x80005304",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005304u);"
+    },
+    {
+      "pc": "0x8013d518",
+      "expected_word": "0x7c70faa6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013D518u);"
+    },
+    {
+      "pc": "0x8013d520",
+      "expected_word": "0x7c70fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013D520u);"
+    },
+    {
+      "pc": "0x8013d528",
+      "expected_word": "0x7c79faa6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1017, 0x8013D528u);"
+    },
+    {
+      "pc": "0x8013d530",
+      "expected_word": "0x7c79fba6",
+      "native_c": "ppc_mtspr(ctx, 1017, ctx->gpr[3], 0x8013D530u);"
+    },
+    {
+      "pc": "0x8013d538",
+      "expected_word": "0x7c7603a6",
+      "native_c": "ppc_mtspr(ctx, 22, ctx->gpr[3], 0x8013D538u);"
+    },
+    {
+      "pc": "0x8013d56c",
+      "expected_word": "0x7c79e3a6",
+      "native_c": "ppc_mtspr(ctx, 921, ctx->gpr[3], 0x8013D56Cu);"
+    },
+    {
+      "pc": "0x8013ddc0",
+      "expected_word": "0x7c9043a6",
+      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[4], 0x8013DDC0u);"
+    },
+    {
+      "pc": "0x8013ddcc",
+      "expected_word": "0x7c7042a6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 272, 0x8013DDCCu);"
+    },
+    {
+      "pc": "0x8013dea4",
+      "expected_word": "0x7cb202a6",
+      "native_c": "ctx->gpr[5] = ppc_mfspr(ctx, 18, 0x8013DEA4u);"
+    },
+    {
+      "pc": "0x8013dea8",
+      "expected_word": "0x7cd302a6",
+      "native_c": "ctx->gpr[6] = ppc_mfspr(ctx, 19, 0x8013DEA8u);"
+    },
+    {
+      "pc": "0x8013ef00",
+      "expected_word": "0x7c70faa6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013EF00u);"
+    },
+    {
+      "pc": "0x8013ef08",
+      "expected_word": "0x7c70fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013EF08u);"
+    },
+    {
+      "pc": "0x8013ef30",
+      "expected_word": "0x7c001bac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[3], 0x8013EF30u);"
+    },
+    {
+      "pc": "0x8013ef60",
+      "expected_word": "0x7c0018ac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[3], 0x8013EF60u);"
+    },
+    {
+      "pc": "0x8013ef94",
+      "expected_word": "0x7c00186c",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[3], 0x8013EF94u);"
+    },
+    {
+      "pc": "0x8013efc8",
+      "expected_word": "0x7c0018ac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[3], 0x8013EFC8u);"
+    },
+    {
+      "pc": "0x8013eff8",
+      "expected_word": "0x7c00186c",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[3], 0x8013EFF8u);"
+    },
+    {
+      "pc": "0x8013f028",
+      "expected_word": "0x7c001fac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[3], 0x8013F028u);"
+    },
+    {
+      "pc": "0x8013f040",
+      "expected_word": "0x7c70faa6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013F040u);"
+    },
+    {
+      "pc": "0x8013f048",
+      "expected_word": "0x7c70fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013F048u);"
+    },
+    {
+      "pc": "0x8013f054",
+      "expected_word": "0x7c70faa6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013F054u);"
+    },
+    {
+      "pc": "0x8013f05c",
+      "expected_word": "0x7c70fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013F05Cu);"
+    },
+    {
+      "pc": "0x8013f070",
+      "expected_word": "0x7c001bac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[3], 0x8013F070u);"
+    },
+    {
+      "pc": "0x80140a0c",
+      "expected_word": "0x7cf883a6",
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[7], 0x80140A0Cu);"
+    },
+    {
+      "pc": "0x80140a10",
+      "expected_word": "0x7c9983a6",
+      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[4], 0x80140A10u);"
+    },
+    {
+      "pc": "0x80140a14",
+      "expected_word": "0x7c7883a6",
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[3], 0x80140A14u);"
+    },
+    {
+      "pc": "0x80140a1c",
+      "expected_word": "0x7cf083a6",
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[7], 0x80140A1Cu);"
+    },
+    {
+      "pc": "0x80140a20",
+      "expected_word": "0x7c9183a6",
+      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[4], 0x80140A20u);"
+    },
+    {
+      "pc": "0x80140a24",
+      "expected_word": "0x7c7083a6",
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[3], 0x80140A24u);"
+    },
+    {
+      "pc": "0x80140a2c",
+      "expected_word": "0x7cfc83a6",
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[7], 0x80140A2Cu);"
+    },
+    {
+      "pc": "0x80140a30",
+      "expected_word": "0x7cdd83a6",
+      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[6], 0x80140A30u);"
+    },
+    {
+      "pc": "0x80140a34",
+      "expected_word": "0x7cbc83a6",
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[5], 0x80140A34u);"
+    },
+    {
+      "pc": "0x80140a3c",
+      "expected_word": "0x7cf483a6",
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[7], 0x80140A3Cu);"
+    },
+    {
+      "pc": "0x80140a40",
+      "expected_word": "0x7cd583a6",
+      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[6], 0x80140A40u);"
+    },
+    {
+      "pc": "0x80140a44",
+      "expected_word": "0x7cb483a6",
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[5], 0x80140A44u);"
+    },
+    {
+      "pc": "0x80140a8c",
+      "expected_word": "0x7cf883a6",
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[7], 0x80140A8Cu);"
+    },
+    {
+      "pc": "0x80140a90",
+      "expected_word": "0x7c9983a6",
+      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[4], 0x80140A90u);"
+    },
+    {
+      "pc": "0x80140a94",
+      "expected_word": "0x7c7883a6",
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[3], 0x80140A94u);"
+    },
+    {
+      "pc": "0x80140a9c",
+      "expected_word": "0x7cf083a6",
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[7], 0x80140A9Cu);"
+    },
+    {
+      "pc": "0x80140aa0",
+      "expected_word": "0x7c9183a6",
+      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[4], 0x80140AA0u);"
+    },
+    {
+      "pc": "0x80140aa4",
+      "expected_word": "0x7c7083a6",
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[3], 0x80140AA4u);"
+    },
+    {
+      "pc": "0x80140aac",
+      "expected_word": "0x7cfc83a6",
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[7], 0x80140AACu);"
+    },
+    {
+      "pc": "0x80140ab0",
+      "expected_word": "0x7cdd83a6",
+      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[6], 0x80140AB0u);"
+    },
+    {
+      "pc": "0x80140ab4",
+      "expected_word": "0x7cbc83a6",
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[5], 0x80140AB4u);"
+    },
+    {
+      "pc": "0x80140abc",
+      "expected_word": "0x7cf483a6",
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[7], 0x80140ABCu);"
+    },
+    {
+      "pc": "0x80140ac0",
+      "expected_word": "0x7cd583a6",
+      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[6], 0x80140AC0u);"
+    },
+    {
+      "pc": "0x80140ac4",
+      "expected_word": "0x7cb483a6",
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[5], 0x80140AC4u);"
+    },
+    {
+      "pc": "0x80140f20",
+      "expected_word": "0x7d10faa6",
+      "native_c": "ctx->gpr[8] = ppc_mfspr(ctx, 1008, 0x80140F20u);"
+    },
+    {
+      "pc": "0x80140f28",
+      "expected_word": "0x7d10fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[8], 0x80140F28u);"
+    },
+    {
+      "pc": "0x80142054",
+      "expected_word": "0x7d30faa6",
+      "native_c": "ctx->gpr[9] = ppc_mfspr(ctx, 1008, 0x80142054u);"
+    },
+    {
+      "pc": "0x8014205c",
+      "expected_word": "0x7d50fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[10], 0x8014205Cu);"
+    },
+    {
+      "pc": "0x80142068",
+      "expected_word": "0x7d30fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[9], 0x80142068u);"
+    },
+    {
+      "pc": "0x801603dc",
+      "expected_word": "0x7c00286c",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x801603DCu);"
+    },
+    {
+      "pc": "0x801603e0",
+      "expected_word": "0x7c0028ac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[5], 0x801603E0u);"
+    },
+    {
+      "pc": "0x801603e8",
+      "expected_word": "0x7c002fac",
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x801603E8u);"
+    },
+    {
+      "pc": "0x80160510",
+      "expected_word": "0x7c9342a6",
+      "native_c": "ctx->gpr[4] = ppc_mfspr(ctx, 275, 0x80160510u);"
+    },
+    {
+      "pc": "0x80160518",
+      "expected_word": "0x7c5343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[2], 0x80160518u);"
+    },
+    {
+      "pc": "0x80160600",
+      "expected_word": "0x7c1142a6",
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 273, 0x80160600u);"
+    },
+    {
+      "pc": "0x80160610",
+      "expected_word": "0x7c1242a6",
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 274, 0x80160610u);"
+    },
+    {
+      "pc": "0x80160624",
+      "expected_word": "0x7fb342a6",
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 275, 0x80160624u);"
+    },
+    {
+      "pc": "0x8016067c",
+      "expected_word": "0x7c1203a6",
+      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[0], 0x8016067Cu);"
+    },
+    {
+      "pc": "0x80160684",
+      "expected_word": "0x7c1303a6",
+      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[0], 0x80160684u);"
+    },
+    {
+      "pc": "0x80160724",
+      "expected_word": "0x7c7342a6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 275, 0x80160724u);"
+    },
+    {
+      "pc": "0x8016072c",
+      "expected_word": "0x7c5142a6",
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x8016072Cu);"
+    },
+    {
+      "pc": "0x80160730",
+      "expected_word": "0x7c7242a6",
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 274, 0x80160730u);"
+    },
+    {
+      "pc": "0x80160764",
+      "expected_word": "0x7c1202a6",
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 18, 0x80160764u);"
+    },
+    {
+      "pc": "0x8016076c",
+      "expected_word": "0x7c1302a6",
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 19, 0x8016076Cu);"
+    },
+    {
+      "pc": "0x80160830",
+      "expected_word": "0x7c1203a6",
+      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[0], 0x80160830u);"
+    },
+    {
+      "pc": "0x80160838",
+      "expected_word": "0x7c1303a6",
+      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[0], 0x80160838u);"
+    },
+    {
+      "pc": "0x80161dd0",
+      "expected_word": "0x7c12fba6",
+      "native_c": "ppc_mtspr(ctx, 1010, ctx->gpr[0], 0x80161DD0u);"
+    },
+    {
+      "pc": "0x80161dd4",
+      "expected_word": "0x7c15fba6",
+      "native_c": "ppc_mtspr(ctx, 1013, ctx->gpr[0], 0x80161DD4u);"
+    },
+    {
+      "pc": "0x80161f04",
+      "expected_word": "0x7d90faa6",
+      "native_c": "ctx->gpr[12] = ppc_mfspr(ctx, 1008, 0x80161F04u);"
+    },
+    {
+      "pc": "0x80161f08",
+      "expected_word": "0x7db1faa6",
+      "native_c": "ctx->gpr[13] = ppc_mfspr(ctx, 1009, 0x80161F08u);"
+    },
+    {
+      "pc": "0x80161f10",
+      "expected_word": "0x7dff42a6",
+      "native_c": "ctx->gpr[15] = ppc_mfspr(ctx, 287, 0x80161F10u);"
+    },
+    {
+      "pc": "0x80161f14",
+      "expected_word": "0x7e1082a6",
+      "native_c": "ctx->gpr[16] = ppc_mfspr(ctx, 528, 0x80161F14u);"
+    },
+    {
+      "pc": "0x80161f18",
+      "expected_word": "0x7e3182a6",
+      "native_c": "ctx->gpr[17] = ppc_mfspr(ctx, 529, 0x80161F18u);"
+    },
+    {
+      "pc": "0x80161f1c",
+      "expected_word": "0x7e5282a6",
+      "native_c": "ctx->gpr[18] = ppc_mfspr(ctx, 530, 0x80161F1Cu);"
+    },
+    {
+      "pc": "0x80161f20",
+      "expected_word": "0x7e7382a6",
+      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 531, 0x80161F20u);"
+    },
+    {
+      "pc": "0x80161f24",
+      "expected_word": "0x7e9482a6",
+      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 532, 0x80161F24u);"
+    },
+    {
+      "pc": "0x80161f28",
+      "expected_word": "0x7eb582a6",
+      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 533, 0x80161F28u);"
+    },
+    {
+      "pc": "0x80161f2c",
+      "expected_word": "0x7ed682a6",
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 534, 0x80161F2Cu);"
+    },
+    {
+      "pc": "0x80161f30",
+      "expected_word": "0x7ef782a6",
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 535, 0x80161F30u);"
+    },
+    {
+      "pc": "0x80161f34",
+      "expected_word": "0x7f1882a6",
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 536, 0x80161F34u);"
+    },
+    {
+      "pc": "0x80161f38",
+      "expected_word": "0x7f3982a6",
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 537, 0x80161F38u);"
+    },
+    {
+      "pc": "0x80161f3c",
+      "expected_word": "0x7f5a82a6",
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 538, 0x80161F3Cu);"
+    },
+    {
+      "pc": "0x80161f40",
+      "expected_word": "0x7f7b82a6",
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 539, 0x80161F40u);"
+    },
+    {
+      "pc": "0x80161f44",
+      "expected_word": "0x7f9c82a6",
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 540, 0x80161F44u);"
+    },
+    {
+      "pc": "0x80161f48",
+      "expected_word": "0x7fbd82a6",
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 541, 0x80161F48u);"
+    },
+    {
+      "pc": "0x80161f4c",
+      "expected_word": "0x7fde82a6",
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 542, 0x80161F4Cu);"
+    },
+    {
+      "pc": "0x80161f50",
+      "expected_word": "0x7fff82a6",
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 543, 0x80161F50u);"
+    },
+    {
+      "pc": "0x80161f58",
+      "expected_word": "0x7ed902a6",
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 25, 0x80161F58u);"
+    },
+    {
+      "pc": "0x80161f5c",
+      "expected_word": "0x7ef302a6",
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 19, 0x80161F5Cu);"
+    },
+    {
+      "pc": "0x80161f60",
+      "expected_word": "0x7f1202a6",
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 18, 0x80161F60u);"
+    },
+    {
+      "pc": "0x80161f64",
+      "expected_word": "0x7f3042a6",
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 272, 0x80161F64u);"
+    },
+    {
+      "pc": "0x80161f68",
+      "expected_word": "0x7f5142a6",
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 273, 0x80161F68u);"
+    },
+    {
+      "pc": "0x80161f6c",
+      "expected_word": "0x7f7242a6",
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 274, 0x80161F6Cu);"
+    },
+    {
+      "pc": "0x80161f70",
+      "expected_word": "0x7f9342a6",
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 275, 0x80161F70u);"
+    },
+    {
+      "pc": "0x80161f78",
+      "expected_word": "0x7fd2faa6",
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1010, 0x80161F78u);"
+    },
+    {
+      "pc": "0x80161fa8",
+      "expected_word": "0x7fb9e2a6",
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 921, 0x80161FA8u);"
+    },
+    {
+      "pc": "0x80161fac",
+      "expected_word": "0x7fdae2a6",
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 922, 0x80161FACu);"
+    },
+    {
+      "pc": "0x80161fb0",
+      "expected_word": "0x7ffbe2a6",
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 923, 0x80161FB0u);"
+    },
+    {
+      "pc": "0x80161fbc",
+      "expected_word": "0x7e00eaa6",
+      "native_c": "ctx->gpr[16] = ppc_mfspr(ctx, 928, 0x80161FBCu);"
+    },
+    {
+      "pc": "0x80161fc0",
+      "expected_word": "0x7e27eaa6",
+      "native_c": "ctx->gpr[17] = ppc_mfspr(ctx, 935, 0x80161FC0u);"
+    },
+    {
+      "pc": "0x80161fc4",
+      "expected_word": "0x7e48eaa6",
+      "native_c": "ctx->gpr[18] = ppc_mfspr(ctx, 936, 0x80161FC4u);"
+    },
+    {
+      "pc": "0x80161fc8",
+      "expected_word": "0x7e69eaa6",
+      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 937, 0x80161FC8u);"
+    },
+    {
+      "pc": "0x80161fcc",
+      "expected_word": "0x7e8aeaa6",
+      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 938, 0x80161FCCu);"
+    },
+    {
+      "pc": "0x80161fd0",
+      "expected_word": "0x7eabeaa6",
+      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 939, 0x80161FD0u);"
+    },
+    {
+      "pc": "0x80161fd4",
+      "expected_word": "0x7ecceaa6",
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 940, 0x80161FD4u);"
+    },
+    {
+      "pc": "0x80161fd8",
+      "expected_word": "0x7eedeaa6",
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 941, 0x80161FD8u);"
+    },
+    {
+      "pc": "0x80161fdc",
+      "expected_word": "0x7f0eeaa6",
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 942, 0x80161FDCu);"
+    },
+    {
+      "pc": "0x80161fe0",
+      "expected_word": "0x7f2feaa6",
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 943, 0x80161FE0u);"
+    },
+    {
+      "pc": "0x80161fe4",
+      "expected_word": "0x7f50eaa6",
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 944, 0x80161FE4u);"
+    },
+    {
+      "pc": "0x80161fe8",
+      "expected_word": "0x7f77eaa6",
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 951, 0x80161FE8u);"
+    },
+    {
+      "pc": "0x80161fec",
+      "expected_word": "0x7f9feaa6",
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 959, 0x80161FECu);"
+    },
+    {
+      "pc": "0x80161ff0",
+      "expected_word": "0x7fb6faa6",
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 1014, 0x80161FF0u);"
+    },
+    {
+      "pc": "0x80161ff4",
+      "expected_word": "0x7fd7faa6",
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1015, 0x80161FF4u);"
+    },
+    {
+      "pc": "0x80161ff8",
+      "expected_word": "0x7ffffaa6",
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 1023, 0x80161FF8u);"
+    },
+    {
+      "pc": "0x80162000",
+      "expected_word": "0x7e75faa6",
+      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 1013, 0x80162000u);"
+    },
+    {
+      "pc": "0x80162004",
+      "expected_word": "0x7e99eaa6",
+      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 953, 0x80162004u);"
+    },
+    {
+      "pc": "0x80162008",
+      "expected_word": "0x7ebaeaa6",
+      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 954, 0x80162008u);"
+    },
+    {
+      "pc": "0x8016200c",
+      "expected_word": "0x7eddeaa6",
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 957, 0x8016200Cu);"
+    },
+    {
+      "pc": "0x80162010",
+      "expected_word": "0x7efeeaa6",
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 958, 0x80162010u);"
+    },
+    {
+      "pc": "0x80162014",
+      "expected_word": "0x7f1beaa6",
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 955, 0x80162014u);"
+    },
+    {
+      "pc": "0x80162018",
+      "expected_word": "0x7f38eaa6",
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 952, 0x80162018u);"
+    },
+    {
+      "pc": "0x8016201c",
+      "expected_word": "0x7f5ceaa6",
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 956, 0x8016201Cu);"
+    },
+    {
+      "pc": "0x80162020",
+      "expected_word": "0x7f7cfaa6",
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 1020, 0x80162020u);"
+    },
+    {
+      "pc": "0x80162024",
+      "expected_word": "0x7f9dfaa6",
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 1021, 0x80162024u);"
+    },
+    {
+      "pc": "0x80162028",
+      "expected_word": "0x7fbefaa6",
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 1022, 0x80162028u);"
+    },
+    {
+      "pc": "0x8016202c",
+      "expected_word": "0x7fdbfaa6",
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1019, 0x8016202Cu);"
+    },
+    {
+      "pc": "0x80162030",
+      "expected_word": "0x7ff9faa6",
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 1017, 0x80162030u);"
+    },
+    {
+      "pc": "0x8016203c",
+      "expected_word": "0x7f30f2a6",
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 976, 0x8016203Cu);"
+    },
+    {
+      "pc": "0x80162040",
+      "expected_word": "0x7f51f2a6",
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 977, 0x80162040u);"
+    },
+    {
+      "pc": "0x80162044",
+      "expected_word": "0x7f72f2a6",
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 978, 0x80162044u);"
+    },
+    {
+      "pc": "0x80162048",
+      "expected_word": "0x7f93f2a6",
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 979, 0x80162048u);"
+    },
+    {
+      "pc": "0x8016204c",
+      "expected_word": "0x7fb4f2a6",
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 980, 0x8016204Cu);"
+    },
+    {
+      "pc": "0x80162050",
+      "expected_word": "0x7fd5f2a6",
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 981, 0x80162050u);"
+    },
+    {
+      "pc": "0x80162054",
+      "expected_word": "0x7ff6f2a6",
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 982, 0x80162054u);"
+    },
+    {
+      "pc": "0x8016205c",
+      "expected_word": "0x7ff602a6",
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 22, 0x8016205Cu);"
+    },
+    {
+      "pc": "0x8016209c",
+      "expected_word": "0x7f1c43a6",
+      "native_c": "ppc_mtspr(ctx, 284, ctx->gpr[24], 0x8016209Cu);"
+    },
+    {
+      "pc": "0x801620a0",
+      "expected_word": "0x7f3d43a6",
+      "native_c": "ppc_mtspr(ctx, 285, ctx->gpr[25], 0x801620A0u);"
+    },
+    {
+      "pc": "0x801620cc",
+      "expected_word": "0x7fdae3a6",
+      "native_c": "ppc_mtspr(ctx, 922, ctx->gpr[30], 0x801620CCu);"
+    },
+    {
+      "pc": "0x801620d0",
+      "expected_word": "0x7ffbe3a6",
+      "native_c": "ppc_mtspr(ctx, 923, ctx->gpr[31], 0x801620D0u);"
+    },
+    {
+      "pc": "0x801620dc",
+      "expected_word": "0x7f50eba6",
+      "native_c": "ppc_mtspr(ctx, 944, ctx->gpr[26], 0x801620DCu);"
+    },
+    {
+      "pc": "0x801620e0",
+      "expected_word": "0x7f77eba6",
+      "native_c": "ppc_mtspr(ctx, 951, ctx->gpr[27], 0x801620E0u);"
+    },
+    {
+      "pc": "0x801620e4",
+      "expected_word": "0x7fb6fba6",
+      "native_c": "ppc_mtspr(ctx, 1014, ctx->gpr[29], 0x801620E4u);"
+    },
+    {
+      "pc": "0x801620e8",
+      "expected_word": "0x7fd7fba6",
+      "native_c": "ppc_mtspr(ctx, 1015, ctx->gpr[30], 0x801620E8u);"
+    },
+    {
+      "pc": "0x801620ec",
+      "expected_word": "0x7ffffba6",
+      "native_c": "ppc_mtspr(ctx, 1023, ctx->gpr[31], 0x801620ECu);"
+    },
+    {
+      "pc": "0x801620f4",
+      "expected_word": "0x7e75fba6",
+      "native_c": "ppc_mtspr(ctx, 1013, ctx->gpr[19], 0x801620F4u);"
+    },
+    {
+      "pc": "0x801620f8",
+      "expected_word": "0x7e99eba6",
+      "native_c": "ppc_mtspr(ctx, 953, ctx->gpr[20], 0x801620F8u);"
+    },
+    {
+      "pc": "0x801620fc",
+      "expected_word": "0x7ebaeba6",
+      "native_c": "ppc_mtspr(ctx, 954, ctx->gpr[21], 0x801620FCu);"
+    },
+    {
+      "pc": "0x80162100",
+      "expected_word": "0x7eddeba6",
+      "native_c": "ppc_mtspr(ctx, 957, ctx->gpr[22], 0x80162100u);"
+    },
+    {
+      "pc": "0x80162104",
+      "expected_word": "0x7efeeba6",
+      "native_c": "ppc_mtspr(ctx, 958, ctx->gpr[23], 0x80162104u);"
+    },
+    {
+      "pc": "0x80162108",
+      "expected_word": "0x7f1beba6",
+      "native_c": "ppc_mtspr(ctx, 955, ctx->gpr[24], 0x80162108u);"
+    },
+    {
+      "pc": "0x8016210c",
+      "expected_word": "0x7f38eba6",
+      "native_c": "ppc_mtspr(ctx, 952, ctx->gpr[25], 0x8016210Cu);"
+    },
+    {
+      "pc": "0x80162110",
+      "expected_word": "0x7f5ceba6",
+      "native_c": "ppc_mtspr(ctx, 956, ctx->gpr[26], 0x80162110u);"
+    },
+    {
+      "pc": "0x80162114",
+      "expected_word": "0x7f7cfba6",
+      "native_c": "ppc_mtspr(ctx, 1020, ctx->gpr[27], 0x80162114u);"
+    },
+    {
+      "pc": "0x80162118",
+      "expected_word": "0x7f9dfba6",
+      "native_c": "ppc_mtspr(ctx, 1021, ctx->gpr[28], 0x80162118u);"
+    },
+    {
+      "pc": "0x8016211c",
+      "expected_word": "0x7fbefba6",
+      "native_c": "ppc_mtspr(ctx, 1022, ctx->gpr[29], 0x8016211Cu);"
+    },
+    {
+      "pc": "0x80162120",
+      "expected_word": "0x7fdbfba6",
+      "native_c": "ppc_mtspr(ctx, 1019, ctx->gpr[30], 0x80162120u);"
+    },
+    {
+      "pc": "0x80162124",
+      "expected_word": "0x7ff9fba6",
+      "native_c": "ppc_mtspr(ctx, 1017, ctx->gpr[31], 0x80162124u);"
+    },
+    {
+      "pc": "0x80162138",
+      "expected_word": "0x7f5603a6",
+      "native_c": "ppc_mtspr(ctx, 22, ctx->gpr[26], 0x80162138u);"
+    },
+    {
+      "pc": "0x80162140",
+      "expected_word": "0x7f30f3a6",
+      "native_c": "ppc_mtspr(ctx, 976, ctx->gpr[25], 0x80162140u);"
+    },
+    {
+      "pc": "0x80162144",
+      "expected_word": "0x7f51f3a6",
+      "native_c": "ppc_mtspr(ctx, 977, ctx->gpr[26], 0x80162144u);"
+    },
+    {
+      "pc": "0x80162148",
+      "expected_word": "0x7f72f3a6",
+      "native_c": "ppc_mtspr(ctx, 978, ctx->gpr[27], 0x80162148u);"
+    },
+    {
+      "pc": "0x8016214c",
+      "expected_word": "0x7f93f3a6",
+      "native_c": "ppc_mtspr(ctx, 979, ctx->gpr[28], 0x8016214Cu);"
+    },
+    {
+      "pc": "0x80162150",
+      "expected_word": "0x7fb4f3a6",
+      "native_c": "ppc_mtspr(ctx, 980, ctx->gpr[29], 0x80162150u);"
+    },
+    {
+      "pc": "0x80162154",
+      "expected_word": "0x7fd5f3a6",
+      "native_c": "ppc_mtspr(ctx, 981, ctx->gpr[30], 0x80162154u);"
+    },
+    {
+      "pc": "0x80162158",
+      "expected_word": "0x7ff6f3a6",
+      "native_c": "ppc_mtspr(ctx, 982, ctx->gpr[31], 0x80162158u);"
+    },
+    {
+      "pc": "0x801621a4",
+      "expected_word": "0x7d90fba6",
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[12], 0x801621A4u);"
+    },
+    {
+      "pc": "0x801621a8",
+      "expected_word": "0x7db1fba6",
+      "native_c": "ppc_mtspr(ctx, 1009, ctx->gpr[13], 0x801621A8u);"
+    },
+    {
+      "pc": "0x801621b0",
+      "expected_word": "0x7dff43a6",
+      "native_c": "ppc_mtspr(ctx, 287, ctx->gpr[15], 0x801621B0u);"
+    },
+    {
+      "pc": "0x801621b4",
+      "expected_word": "0x7e1083a6",
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[16], 0x801621B4u);"
+    },
+    {
+      "pc": "0x801621b8",
+      "expected_word": "0x7e3183a6",
+      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[17], 0x801621B8u);"
+    },
+    {
+      "pc": "0x801621bc",
+      "expected_word": "0x7e5283a6",
+      "native_c": "ppc_mtspr(ctx, 530, ctx->gpr[18], 0x801621BCu);"
+    },
+    {
+      "pc": "0x801621c0",
+      "expected_word": "0x7e7383a6",
+      "native_c": "ppc_mtspr(ctx, 531, ctx->gpr[19], 0x801621C0u);"
+    },
+    {
+      "pc": "0x801621c4",
+      "expected_word": "0x7e9483a6",
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[20], 0x801621C4u);"
+    },
+    {
+      "pc": "0x801621c8",
+      "expected_word": "0x7eb583a6",
+      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[21], 0x801621C8u);"
+    },
+    {
+      "pc": "0x801621cc",
+      "expected_word": "0x7ed683a6",
+      "native_c": "ppc_mtspr(ctx, 534, ctx->gpr[22], 0x801621CCu);"
+    },
+    {
+      "pc": "0x801621d0",
+      "expected_word": "0x7ef783a6",
+      "native_c": "ppc_mtspr(ctx, 535, ctx->gpr[23], 0x801621D0u);"
+    },
+    {
+      "pc": "0x801621d4",
+      "expected_word": "0x7f1883a6",
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[24], 0x801621D4u);"
+    },
+    {
+      "pc": "0x801621d8",
+      "expected_word": "0x7f3983a6",
+      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[25], 0x801621D8u);"
+    },
+    {
+      "pc": "0x801621dc",
+      "expected_word": "0x7f5a83a6",
+      "native_c": "ppc_mtspr(ctx, 538, ctx->gpr[26], 0x801621DCu);"
+    },
+    {
+      "pc": "0x801621e0",
+      "expected_word": "0x7f7b83a6",
+      "native_c": "ppc_mtspr(ctx, 539, ctx->gpr[27], 0x801621E0u);"
+    },
+    {
+      "pc": "0x801621e4",
+      "expected_word": "0x7f9c83a6",
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[28], 0x801621E4u);"
+    },
+    {
+      "pc": "0x801621e8",
+      "expected_word": "0x7fbd83a6",
+      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[29], 0x801621E8u);"
+    },
+    {
+      "pc": "0x801621ec",
+      "expected_word": "0x7fde83a6",
+      "native_c": "ppc_mtspr(ctx, 542, ctx->gpr[30], 0x801621ECu);"
+    },
+    {
+      "pc": "0x801621f0",
+      "expected_word": "0x7fff83a6",
+      "native_c": "ppc_mtspr(ctx, 543, ctx->gpr[31], 0x801621F0u);"
+    },
+    {
+      "pc": "0x801621f8",
+      "expected_word": "0x7ed903a6",
+      "native_c": "ppc_mtspr(ctx, 25, ctx->gpr[22], 0x801621F8u);"
+    },
+    {
+      "pc": "0x801621fc",
+      "expected_word": "0x7ef303a6",
+      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[23], 0x801621FCu);"
+    },
+    {
+      "pc": "0x80162200",
+      "expected_word": "0x7f1203a6",
+      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[24], 0x80162200u);"
+    },
+    {
+      "pc": "0x80162204",
+      "expected_word": "0x7f3043a6",
+      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[25], 0x80162204u);"
+    },
+    {
+      "pc": "0x80162208",
+      "expected_word": "0x7f5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[26], 0x80162208u);"
+    },
+    {
+      "pc": "0x8016220c",
+      "expected_word": "0x7f7243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[27], 0x8016220Cu);"
+    },
+    {
+      "pc": "0x80162210",
+      "expected_word": "0x7f9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[28], 0x80162210u);"
+    },
+    {
+      "pc": "0x80162214",
+      "expected_word": "0x7fd2fba6",
+      "native_c": "ppc_mtspr(ctx, 1010, ctx->gpr[30], 0x80162214u);"
+    },
+    {
+      "pc": "0x801622d0",
+      "expected_word": "0x7c5143a6",
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x801622D0u);"
+    },
+    {
+      "pc": "0x801622d8",
+      "expected_word": "0x7c9243a6",
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[4], 0x801622D8u);"
+    },
+    {
+      "pc": "0x801622e0",
+      "expected_word": "0x7c9343a6",
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x801622E0u);"
+    },
+    {
+      "pc": "0x8019bbd4",
+      "expected_word": "0x7c7043a6",
+      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[3], 0x8019BBD4u);"
+    },
+    {
+      "pc": "0x8019bbe4",
+      "expected_word": "0x7c9042a6",
+      "native_c": "ctx->gpr[4] = ppc_mfspr(ctx, 272, 0x8019BBE4u);"
+    }
+  ]
+}

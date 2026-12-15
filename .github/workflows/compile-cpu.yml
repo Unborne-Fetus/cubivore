@@ -1,0 +1,47 @@
+name: Compile recovered Cubivore CPU code
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Native CPU development diagnostic
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/check_static_cpu.py
+      - run: cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/native --config Release --parallel 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cubivore-CPU-Development-${{ matrix.os }}
+          path: |
+            build/native/cubivore_boot_probe
+            build/native/Release/cubivore_boot_probe.exe
+  wasm:
+    name: WebAssembly CPU development diagnostic
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.19'
+      - run: emcmake cmake -S . -B build/wasm -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/wasm --parallel 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cubivore-CPU-Development-WebAssembly
+          path: |
+            build/wasm/cubivore_boot_probe.js
+            build/wasm/cubivore_boot_probe.wasm
