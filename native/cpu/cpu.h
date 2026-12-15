@@ -228,4 +228,8 @@ void ppc_lswx(CPUState* cpu, u8 rD, u8 rA, u8 rB, u32 cia);
 void ppc_cache_control(CPUState* cpu, u8 operation, u32 ea, u32 cia);
 void ppc_memory_fence(void);
 
+#ifdef CUBIVORE_GAME_FAST_RAM
+#include "../fast_memory.h"
+#endif
+
 #endif /* DOLRECOMP_CPU_H */

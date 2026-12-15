@@ -127,6 +127,21 @@ private:
           ((m_guest.msr&0x8000u) && (m_ppc_state.Exceptions&asynchronous));
  }
  void ExecuteCompiledBlock() {
+   // __OSReschedule's idle wait: interrupts are enabled and no thread is
+   // runnable. The only writer of this queue mask is an interrupt handler.
+   // Yield to the next hardware event instead of spending host CPU on the
+   // original three-instruction RAM-poll loop.
+   if(m_guest.pc==0x8014266cu && (m_guest.msr&0x8000u) && m_ppc_state.downcount>0) {
+     const u32 address=m_guest.gpr[13]-0x52a8u;
+     const u32 offset=(address&~0x40000000u)-GC_RAM_BASE;
+     if(offset<=m_guest.ram_size-4 && read_be32(m_guest.ram+offset)==0) {
+       m_guest.gpr[0]=0;
+       m_guest.cr=(m_guest.cr&0x0fffffffu)|0x20000000u|((m_guest.xer>>31)<<28);
+       const u64 cycles=static_cast<u64>(m_ppc_state.downcount);
+       m_system.GetCoreTiming().Idle();AdvanceGuestTimebase(cycles);
+       return;
+     }
+   }
    const u32 before=m_guest.pc;
    if(!cubivore_dispatch(&m_guest))Fail("missing statically compiled address",m_guest.pc);
    const s64 charge=-m_guest.downcount;m_guest.downcount=0;

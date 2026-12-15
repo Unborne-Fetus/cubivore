@@ -8,6 +8,8 @@ option(CUBIVORE_BUILD_DIAGNOSTIC "Build the developer-only startup probe" ON)
 
 file(GLOB CUBIVORE_GAME_SOURCES CONFIGURE_DEPENDS native/recompiled/chunks/*.c)
 file(GLOB CUBIVORE_VECTOR_SOURCES CONFIGURE_DEPENDS native/vectors/chunks/*.c)
+set_source_files_properties(${CUBIVORE_GAME_SOURCES} ${CUBIVORE_VECTOR_SOURCES}
+  PROPERTIES COMPILE_DEFINITIONS CUBIVORE_GAME_FAST_RAM=1)
 add_library(cubivore_game OBJECT ${CUBIVORE_GAME_SOURCES} ${CUBIVORE_VECTOR_SOURCES} native/cpu/cpu.c native/dispatch.c native/vector_dispatch.c)
 target_include_directories(cubivore_game PUBLIC native native/cpu native/recompiled)
 if(MSVC)

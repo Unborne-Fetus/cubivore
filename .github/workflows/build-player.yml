@@ -39,6 +39,11 @@ jobs:
           key: cubivore-webgpu-${{ runner.os }}-emsdk701-${{ github.run_id }}
           restore-keys: cubivore-webgpu-${{ runner.os }}-emsdk701-
       - run: python tools/check_static_cpu.py
+      - name: Check optimized RAM semantics
+        run: |
+          mkdir -p build
+          gcc -O2 -I native -I native/cpu tools/check_fast_memory.c native/cpu/cpu.c -lm -o build/check_fast_memory
+          build/check_fast_memory
       - run: python tools/build_web.py --prepare --parallel 3
       - uses: actions/cache/save@v4
         if: always() && !cancelled()
