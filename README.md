@@ -1,6 +1,6 @@
 # Cubivore native reconstruction
 
-[Play in the browser (private)](https://cubivore-player.r4f86c2gzg.chatgpt.site) · [Windows download](https://github.com/Unborne-Fetus/cubivore/releases/download/v0.1.0-alpha.1/Cubivore-Windows-x64.zip)
+[Play on GitHub Pages](https://unborne-fetus.github.io/cubivore/) · [Original private player](https://cubivore-player.r4f86c2gzg.chatgpt.site) · [Windows download](https://github.com/Unborne-Fetus/cubivore/releases/download/v0.1.0-alpha.1/Cubivore-Windows-x64.zip)
 
 This early port builds the original game from recovered C. The portable Windows
 application and browser player include the game data and configure their own
@@ -8,7 +8,8 @@ saves. Players do not select a ROM, install an emulator, or configure a server.
 All changes stay on `main`.
 
 Windows: extract the download and open **Cubivore.exe**. Browser: open the play
-link and choose **Play Cubivore**. The hosted player is currently owner-private.
+link and choose **Play Cubivore**. The GitHub Pages player is public. The original player remains owner-private.
+Browser saves stay with the site where they were created and are not automatically copied.
 A recent desktop browser with WebGPU is recommended; software rendering is
 available automatically but runs more slowly.
 
