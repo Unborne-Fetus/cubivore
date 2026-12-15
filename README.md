@@ -13,9 +13,10 @@ A recent desktop browser with WebGPU is recommended; software rendering is
 available automatically but runs more slowly.
 
 The original title, menus, character creation, and opening scenes run in the
-browser. The Windows package passes a real game-frame test. This is an alpha;
-a complete playthrough is not yet verified. See [RELEASE_NOTES.md](RELEASE_NOTES.md)
-for validation and current limitations.
+browser. A saved character remains available after a full page reload. The
+Windows package passes a real game-frame test. This is an alpha; a complete
+playthrough is not yet verified. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for
+validation and current limitations.
 
 The USA revision-0 executable (`GCVEEB`) is translated into 110 editable C chunks
 under `native/recompiled/`. DolRecomp decoded 448,040 word slots: 446,397 known
