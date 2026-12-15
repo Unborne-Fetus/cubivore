@@ -2,6 +2,7 @@ name: Compile recovered Cubivore CPU code
 on:
   push:
     branches: [main]
+    paths: ['native/cpu/**', 'native/recompiled/**', 'native/vectors/**', 'native/dispatch.c', 'native/vector_dispatch.c', 'native/boot_probe.cpp', 'CMakeLists.txt', '.github/workflows/compile-cpu.yml']
   workflow_dispatch:
 permissions:
   contents: read

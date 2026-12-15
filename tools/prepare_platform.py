@@ -73,6 +73,8 @@ def main():
     (runtime/'src/WasmJit.cpp').unlink()
     shutil.copy2(ROOT/'native/platform/CubivoreAotCore.cpp',runtime/'src/CubivoreAotCore.cpp')
     shutil.copy2(ROOT/'native/platform/targets.cmake',runtime/'cmake/targets.cmake')
+    injection=runtime/'cmake/inject.cmake'
+    injection.write_text(injection.read_text()+'\nset(CUBIVORE_BUILD_DIAGNOSTIC OFF CACHE BOOL "" FORCE)\nadd_subdirectory("${CUBIVORE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/cubivore")\n')
     main_cpp=runtime/'src/main.cpp'
     text=main_cpp.read_text().replace('#include "Core/Boot/Boot.h"',
         '#include "Core/Boot/Boot.h"\n#include "Core/Boot/DolReader.h"')

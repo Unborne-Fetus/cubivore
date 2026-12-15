@@ -36,8 +36,6 @@ set_target_properties(gcweb PROPERTIES
   OUTPUT_NAME cubivore
   RUNTIME_OUTPUT_DIRECTORY "${GCW_DIR}/web")
 target_include_directories(gcweb PRIVATE "${GCW_DIR}/src")
-set(CUBIVORE_BUILD_DIAGNOSTIC OFF CACHE BOOL "" FORCE)
-add_subdirectory("${CUBIVORE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/cubivore")
 target_link_libraries(gcweb PRIVATE cubivore_game)
 target_link_libraries(gcweb PRIVATE core uicommon videocommon videosoftware videonull inputcommon audiocommon common fmt::fmt)
 target_link_options(gcweb PRIVATE
