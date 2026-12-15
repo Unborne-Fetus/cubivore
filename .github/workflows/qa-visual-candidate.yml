@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [enhanced]
+        profile: [comparison]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,10 +49,14 @@ jobs:
         run: |
           python -m pip install playwright==1.55.0 Pillow==11.3.0
           python -m playwright install --with-deps chromium
-          python deployment/check_candidate_runtime.py "$PROFILE" stage/dist
+          status=0
+          for profile in baseline unfiltered-2x; do
+            python deployment/check_candidate_runtime.py "$profile" stage/dist || status=1
+          done
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Visual-QA-${{ matrix.profile }}
-          path: candidate-${{ matrix.profile }}.png
+          path: candidate-*.png
           if-no-files-found: ignore

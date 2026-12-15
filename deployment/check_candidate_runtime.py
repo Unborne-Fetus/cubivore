@@ -9,9 +9,9 @@ from playwright.sync_api import sync_playwright
 import json,re,sys,time,io
 from PIL import Image
 mode=sys.argv[1]
-assert mode in ('software','enhanced','wide')
+assert mode in ('software','enhanced','wide','baseline','unfiltered-2x')
 gpu=mode!='software'
-quality='wide' if mode=='wide' else 'sharp'
+quality={'wide':'wide','baseline':'native','unfiltered-2x':'enhanced'}.get(mode,'sharp')
 args=['--enable-unsafe-webgpu','--use-angle=swiftshader','--use-webgpu-adapter=swiftshader'] if gpu else ['--disable-gpu']
 with TemporaryDirectory() as parent:
     (Path(parent)/'cubivore').symlink_to(Path(sys.argv[2]).resolve(),target_is_directory=True)
