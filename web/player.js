@@ -33,7 +33,7 @@ async function isolate(){
  sessionStorage.setItem('cubivore-isolation-reload','1');location.reload();await new Promise(()=>{});
 }
 async function boot(){
- if(started)return;started=true;$('play').disabled=true;$('status').textContent='Starting the player…';
+ if(started)return;started=true;$('play').disabled=true;$('quality').disabled=true;$('status').textContent='Starting the player…';
  try{
   await isolate();sessionStorage.removeItem('cubivore-isolation-reload');
   worker=new Worker(new URL('./host-worker.js',import.meta.url),{type:'module'});
@@ -50,7 +50,7 @@ async function boot(){
     globalThis.cubivore={heap,shared,get frames(){return gpu?.stats.frames || frames;},backend};
    }else if(m.t==='ready'){
     // GPU device acquisition may still be pending when data mounting completes.
-    await graphicsReady();worker.postMessage({t:'boot',backend});$('status').textContent='Entering the wild…';
+    await graphicsReady();worker.postMessage({t:'boot',backend,quality:$('quality').value});$('status').textContent='Entering the wild…';
    }else if(m.t==='status')$('status').textContent=m.s;
    else if(m.t==='saved')$('notice').textContent='Progress saved in this browser.';
    else if(m.t==='save-error'){$('notice').textContent='Browser storage is unavailable. Progress may not persist.';log(m.s);}
@@ -80,16 +80,37 @@ for(const button of document.querySelectorAll('[data-pad]')){
  button.onpointerdown=event=>{event.preventDefault();button.setPointerCapture(event.pointerId);touch[button.dataset.pad]=1;unlockAudio(event);};
  button.onpointerup=button.onpointercancel=()=>touch[button.dataset.pad]=0;
 }
+let swContext,swImage;
+let previousSampleTime=0,previousSampleFrame=0;
 function drawSoftware(){
  const words=new Uint32Array(heap),seq=Atomics.load(words,(shared+S.SW_SEQ)>>2);
- if(seq===lastSequence)return;lastSequence=seq;
+ if(seq===lastSequence)return;
  const w=words[(shared+S.SW_W)>>2],h=words[(shared+S.SW_H)>>2],ptr=words[((shared+S.SW_PTR)>>2)+(seq&1)];
  if(!w || !h)return;
- const canvas=$('game');canvas.width=w;canvas.height=h;
- const context=canvas.getContext('2d');const image=context.createImageData(w,h);
- image.data.set(new Uint8Array(heap,ptr,w*h*4));context.putImageData(image,0,0);frames++;
+ const canvas=$('game');
+ if(!swImage || swImage.width!==w || swImage.height!==h){
+  if(canvas.width!==w)canvas.width=w;
+  if(canvas.height!==h)canvas.height=h;
+  swContext ||=canvas.getContext('2d',{alpha:false});
+  swImage=swContext.createImageData(w,h);
+ }
+ swImage.data.set(new Uint8Array(heap,ptr,w*h*4));
+ swContext.putImageData(swImage,0,0);lastSequence=seq;frames++;
 }
-function tick(){
+function updateTiming(timestamp){
+ const target=$('performance');
+ if(!target || !target.parentElement.open || timestamp-previousSampleTime<1000)return;
+ const frame=gpu?.stats.frames||frames;
+ if(previousSampleTime){
+  const counters=new Float32Array(heap);
+  const presented=(frame-previousSampleFrame)*1000/(timestamp-previousSampleTime);
+  const gameRate=counters[(shared+S.FPS)>>2],vsyncRate=counters[(shared+S.VPS)>>2],speed=counters[(shared+S.SPEED)>>2];
+  if(Number.isFinite(gameRate)&&Number.isFinite(vsyncRate)&&Number.isFinite(speed))
+   target.textContent=backend+': '+presented.toFixed(1)+' presented fps · '+gameRate.toFixed(1)+' game fps · '+vsyncRate.toFixed(1)+' sync/s · '+(speed*100).toFixed(0)+'% game speed';
+ }
+ previousSampleTime=timestamp;previousSampleFrame=frame;
+}
+function tick(timestamp){
  if(heap){
   pad.fill(0);for(const name of S.PAD_INPUTS)pad[index[name]]=Math.max(keys[name]||0,touch[name]||0);
   const gamepad=[...(navigator.getGamepads?.()||[])].find(p=>p?.connected);
@@ -103,6 +124,7 @@ function tick(){
   if(gamepad){pad[index.L]=Math.max(pad[index.L],(gamepad.buttons[6]?.value||0)>.95?1:0);pad[index.R]=Math.max(pad[index.R],(gamepad.buttons[7]?.value||0)>.95?1:0);}
   new Float32Array(heap).set(pad,(shared+S.PAD)>>2);
   try{if(gpu)gpu.frame();else if(backend==='Software Renderer')drawSoftware();}catch(error){log(error.message);}
+  updateTiming(timestamp);
   if((gpu?.stats.frames||frames)>0 && !$('overlay').hidden){$('overlay').hidden=true;$('notice').textContent='Use Enter to start. Saves stay in this browser.';$('game').focus();}
  }
  requestAnimationFrame(tick);

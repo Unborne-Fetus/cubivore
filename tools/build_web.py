@@ -43,6 +43,7 @@ for name in ['gpu.js','shaders.js','shared.js','memory-card.js']:
  data=subprocess.check_output(['git','show',f'HEAD:web/{name}'],cwd=platform/'upstream')
  if name=='memory-card.js': data=data.replace(b"'gcw-memory-cards'",b"'cubivore-memory-cards-v1'")
  (site/name).write_bytes(data)
+run(sys.executable,str(ROOT/'tools/stage_sharpen_preview.py'),str(site))
 shutil.copytree(runtime/'audio',site/'audio',dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns('*.cpp','*.h'))
 shutil.copy2(platform/'aot-policy.json',site/'aot-policy.json')

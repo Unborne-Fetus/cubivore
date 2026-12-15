@@ -5,7 +5,14 @@ let M,hostReady=false,dataReady=false,reported=false,flushCards=async()=>{};
 const ready=()=>{if(M && hostReady && dataReady && !reported){reported=true;post({t:'ready'});}};
 const command=text=>{const ptr=M.stringToNewUTF8(text);M._gc_command(ptr);M._free(ptr);};
 self.onmessage=event=>{
- if(event.data.t==='boot' && reported){command('set backend '+event.data.backend);command('boot /game/sys/main.dol');}
+ if(event.data.t==='boot' && reported){
+  const {backend,quality}=event.data;
+  if(backend!=='WebGPU' && backend!=='Software Renderer')return;
+  command('set backend '+backend);
+  // EFB resolution is independent of original emulation speed and audio cadence.
+  command('set ir '+(backend==='WebGPU' && quality!=='native' ? 2 : 1));
+  command('boot /game/sys/main.dol');
+ }
  if(event.data.t==='stop' && M){
   void (async()=>{
    command('stop');const deadline=Date.now()+8000;

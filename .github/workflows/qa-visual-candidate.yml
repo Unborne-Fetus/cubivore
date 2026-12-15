@@ -1,0 +1,58 @@
+name: Cubivore isolated visual candidate
+on:
+  push:
+    branches: [qa/cubivore-graphics]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [software, enhanced, wide]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49615533710
+          name: Cubivore-Player-Development-Web
+          path: base
+      - name: Verify unchanged recovered code and game content
+        run: |
+          git diff --exit-code 095150a89945b7a197e6166c733df2533f04f707 "$GITHUB_SHA" -- native CMakeLists.txt web/assets.cva tools/prepare_platform.py
+          cmp web/assets.cva base/assets.cva
+      - name: Stage the candidate from existing compiled game bytes
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          cp -a base candidate
+          cp web/{index.html,player.js,host-worker.js,style.css} candidate/
+          python tools/stage_sharpen_preview.py candidate
+          if [[ "$PROFILE" = 'wide' ]]; then python deployment/stage_wide_qa.py candidate; fi
+          cmp base/assets.cva candidate/assets.cva
+          cmp base/cubivore.wasm candidate/cubivore.wasm
+          for f in player.js host-worker.js gpu.js shaders.js; do node --input-type=module --check < "candidate/$f"; done
+          python deployment/prepare_site.py --web candidate --output stage --pages --native-commit 095150a89945b7a197e6166c733df2533f04f707
+      - name: Real game startup and measured guest and display rates
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python deployment/check_candidate_runtime.py "$PROFILE" stage/dist
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Visual-QA-${{ matrix.profile }}
+          path: candidate-${{ matrix.profile }}.png
+          if-no-files-found: ignore
