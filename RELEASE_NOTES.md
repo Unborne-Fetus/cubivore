@@ -8,7 +8,7 @@ Keyboard: arrows move the stick; X = A; Z = B; S = X; A = Y; Enter = Start; Q/W 
 
 The original PowerPC game code executes as compiled C/WebAssembly. The hardware platform's CPU interpreter paths are disabled. Windows embeds the same WebAssembly player in Electron.
 
-Verified Windows launch and rendered game frames, browser title/menus/character creation/opening scenes, and memory-card persistence: the saved character reappears after stopping and reloading the player. This is an early alpha; a complete playthrough has not been verified. A recent desktop browser with WebGPU provides the best speed; automatic software rendering is slower. The hosted deployment succeeded, but its separate browser check was blocked by the Cloud preview/browser infrastructure.
+Verified Windows launch and rendered game frames, browser title/menus/character creation/opening scenes, and memory-card persistence: the saved character reappears after stopping and reloading the player. This is an early alpha; first-level controls and a complete playthrough have not been verified. A recent desktop browser with WebGPU provides the best speed; automatic software rendering is slower. The hosted deployment succeeded, but its separate browser check was blocked by the Cloud preview/browser infrastructure.
 
 Source and changes are on `main`: https://github.com/Unborne-Fetus/cubivore
 Original game code and assets retain their original ownership. Runtime credits and licenses are bundled.
