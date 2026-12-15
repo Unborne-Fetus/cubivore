@@ -1,3 +1,4 @@
+import {mountReport,sendReport} from './report.mjs';
 import * as S from './shared.js';
 import {GpuRenderer,initGPU} from './gpu.js';
 import {attachAudio,unlockAudio,setMuted} from './audio/audio.js';
@@ -13,6 +14,8 @@ globalThis.cubivoreStop=()=>{
  return new Promise(resolve=>{stopResolve=resolve;setTimeout(resolve,9500);});
 };
 const keys={},touch={},pad=new Float32Array(32);
+const clearInput=()=>{for(const key in keys)keys[key]=0;for(const key in touch)touch[key]=0;};
+mountReport({button:$('report'),build:'0.1.0-alpha.1',send:sendReport,beforeOpen:clearInput});
 const bindings={ArrowUp:'MU',ArrowDown:'MD',ArrowLeft:'ML',ArrowRight:'MR',KeyX:'A',KeyZ:'B',KeyS:'X',KeyA:'Y',KeyQ:'L',KeyW:'R',KeyD:'Z',Enter:'Start',KeyI:'CU',KeyK:'CD',KeyJ:'CL',KeyL:'CR',KeyT:'DU',KeyG:'DD',KeyF:'DL',KeyH:'DR'};
 const index=Object.fromEntries(S.PAD_INPUTS.map((name,i)=>[name,i]));
 const log=s=>{console.log(s);$('log').textContent=($('log').textContent+'\n'+s).slice(-18000);};
@@ -72,7 +75,7 @@ $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscre
 $('sound').onclick=()=>{const muted=$('sound').getAttribute('aria-pressed')!=='true';$('sound').setAttribute('aria-pressed',String(muted));$('sound').textContent=muted?'Unmute':'Mute';setMuted(muted);};
 addEventListener('keydown',event=>{if(!started || !bindings[event.code])return;event.preventDefault();keys[bindings[event.code]]=1;unlockAudio(event);});
 addEventListener('keyup',event=>{if(bindings[event.code]){keys[bindings[event.code]]=0;if(started)event.preventDefault();}});
-addEventListener('blur',()=>{for(const key in keys)keys[key]=0;for(const key in touch)touch[key]=0;});
+addEventListener('blur',clearInput);
 for(const button of document.querySelectorAll('[data-pad]')){
  button.onpointerdown=event=>{event.preventDefault();button.setPointerCapture(event.pointerId);touch[button.dataset.pad]=1;unlockAudio(event);};
  button.onpointerup=button.onpointercancel=()=>touch[button.dataset.pad]=0;
