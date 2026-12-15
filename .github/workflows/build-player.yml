@@ -7,7 +7,7 @@ on:
         required: false
         default: ''
   push:
-    branches: [main]
+    branches: [main, qa/marked-report-client]
     paths: ['native/**', 'tools/**', 'web/**', 'CMakeLists.txt', '.github/workflows/build-player.yml']
 permissions:
   contents: read

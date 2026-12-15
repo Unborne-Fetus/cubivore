@@ -1,4 +1,5 @@
-const {app,BrowserWindow,protocol,net,shell}=require('electron');
+const {app,BrowserWindow,protocol,net,shell,ipcMain}=require('electron');
+const {wireReports}=require('./report-transport.cjs');
 const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
@@ -17,7 +18,7 @@ app.whenReady().then(()=>{
    const response=await net.fetch(pathToFileURL(filename).href);
    const headers=new Headers(response.headers);
    const ext=path.extname(filename);
-   const types={'.wasm':'application/wasm','.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.cva':'application/octet-stream'};
+   const types={'.wasm':'application/wasm','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.cva':'application/octet-stream'};
    if(types[ext])headers.set('Content-Type',types[ext]);
    headers.set('Cross-Origin-Opener-Policy','same-origin');headers.set('Cross-Origin-Embedder-Policy','require-corp');headers.set('Cross-Origin-Resource-Policy','same-origin');
    headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'");
@@ -25,7 +26,8 @@ app.whenReady().then(()=>{
   }catch{return new Response('Not found',{status:404});}
  });
  const window=new BrowserWindow({width:1100,height:940,minWidth:720,minHeight:640,backgroundColor:'#0b130e',title:'Cubivore',autoHideMenuBar:true,
-  webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}});
+  webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,preload:path.join(__dirname,'report-preload.cjs')}});
+ wireReports(ipcMain,window);
  window.removeMenu();
  window.webContents.setWindowOpenHandler(({url})=>{if(url.startsWith('https://github.com/Unborne-Fetus/cubivore'))void shell.openExternal(url);return {action:'deny'};});
  window.webContents.on('will-navigate',(event,url)=>{if(!url.startsWith('cubivore://app/')){event.preventDefault();if(url.startsWith('https://github.com/Unborne-Fetus/cubivore'))void shell.openExternal(url);}});

@@ -29,7 +29,8 @@ with zipfile.ZipFile(archive) as z:z.extractall(a.output)
 application=a.output/'resources/app'
 application.mkdir(parents=True,exist_ok=True)
 (application/'package.json').write_text(json.dumps({'name':'cubivore','version':'0.1.0','main':'main.cjs'}))
-shutil.copy2(ROOT/'desktop/main.cjs',application/'main.cjs')
+for name in ['main.cjs','report-preload.cjs','report-transport.cjs']:
+ shutil.copy2(ROOT/'desktop'/name,application/name)
 shutil.copytree(a.web,application/'web',dirs_exist_ok=True)
 (a.output/'Read me.txt').write_text('Cubivore\n\nOpen Cubivore.exe, then choose Play Cubivore.\nNo installation, disc image, or separate server is needed.\nSaves are kept automatically in your Windows profile when you save in the game.\n\nControls: Arrow keys = stick; Enter = Start; X = A; Z = B; S = X; A = Y; Q = L; W = R; D = Z.\n\nSource and credits: https://github.com/Unborne-Fetus/cubivore\n')
 print(a.output)
