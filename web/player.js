@@ -105,8 +105,9 @@ function updateTiming(timestamp){
   const counters=new Float32Array(heap);
   const presented=(frame-previousSampleFrame)*1000/(timestamp-previousSampleTime);
   const gameRate=counters[(shared+S.FPS)>>2],vsyncRate=counters[(shared+S.VPS)>>2],speed=counters[(shared+S.SPEED)>>2];
-  if(Number.isFinite(gameRate)&&Number.isFinite(vsyncRate)&&Number.isFinite(speed))
-   target.textContent=backend+': '+presented.toFixed(1)+' presented fps · '+gameRate.toFixed(1)+' game fps · '+vsyncRate.toFixed(1)+' sync/s · '+(speed*100).toFixed(0)+'% game speed';
+  const measured=(n,digits,unit)=>Number.isFinite(n)&&n>0 ? n.toFixed(digits)+unit : 'not sampled';
+  const effective=backend==='Software Renderer' || $('quality').value==='native' ? '1×' : '2×';
+  target.textContent=backend+' ('+effective+') · '+measured(presented,1,' presented fps')+' · guest '+measured(gameRate,1,' fps')+' · video '+measured(vsyncRate,1,' sync/s')+' · speed '+measured(speed*100,0,'%');
  }
  previousSampleTime=timestamp;previousSampleFrame=frame;
 }

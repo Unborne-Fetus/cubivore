@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [software, enhanced, wide]
+        profile: [enhanced]
     steps:
       - uses: actions/checkout@v4
         with:

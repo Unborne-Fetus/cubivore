@@ -24,7 +24,12 @@ with TemporaryDirectory() as parent:
             browser=pw.chromium.launch(args=args)
             page=browser.new_page(viewport={'width':2520,'height':1080} if mode=='wide' else {'width':1280,'height':900})
             logs=[]
-            page.on('console',lambda m:logs.append(m.text[:400]))
+            def console(m):
+                logs.append(m.text[:600])
+                if any(x in m.text.lower() for x in ('renderer error','webgpu error','sharpening','internal picture','webassembly')):
+                    print(m.text[:700],flush=True)
+            page.on('console',console)
+            page.on('pageerror',lambda e:print('PAGEERROR',e,flush=True))
             blocked=[]
             page.route('**/v1/game-reports/**',lambda route:blocked.append(route.request.url) or route.abort())
             page.goto(addr,timeout=30000)
@@ -54,6 +59,7 @@ with TemporaryDirectory() as parent:
                     assert p['backend']=='WebGPU', 'GPU run fell back to software'
                     assert any('internal picture' in l and ('(1x)' if quality=='native' else '(2x)') in l for l in logs), 'Wrong internal EFB resolution'
                     assert not any('fsharp' in l and 'error' in l.lower() for l in logs)
+                    if mode=='enhanced': assert 'Cubivore sharpening pipeline ready' in logs
                 if mode=='wide':
                     size=page.locator('#game').evaluate('c=>[c.width,c.height]')
                     print('Wide canvas',size,flush=True)
