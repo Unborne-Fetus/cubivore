@@ -47,7 +47,7 @@ jobs:
         env:
           PROFILE: ${{ matrix.profile }}
         run: |
-          python -m pip install playwright==1.55.0
+          python -m pip install playwright==1.55.0 Pillow==11.3.0
           python -m playwright install --with-deps chromium
           python deployment/check_candidate_runtime.py "$PROFILE" stage/dist
       - uses: actions/upload-artifact@v4

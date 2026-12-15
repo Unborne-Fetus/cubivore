@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import json,re,sys,time
+import json,re,sys,time,io
+from PIL import Image
 mode=sys.argv[1]
 assert mode in ('software','enhanced','wide')
 gpu=mode!='software'
@@ -60,7 +61,33 @@ with TemporaryDirectory() as parent:
                 if not gpu:
                     assert p['backend']=='Software Renderer'
 
-                page.screenshot(path='candidate-'+mode+'.png')
+                canvas=page.locator('#game')
+                # A present counter can rise even while the compositor shows a
+                # white fade. Require independent evidence of a colored scene.
+                selected=None
+                strongest=None
+                for probe in range(18):
+                    page.wait_for_timeout(1700)
+                    raw=canvas.screenshot(timeout=10000)
+                    frame=Image.open(io.BytesIO(raw)).convert('RGB').resize((160,96))
+                    px=list(frame.getdata())
+                    colorful=sum(max(c)-min(c)>24 for c in px)
+                    def bands(x0,x1):
+                        pixels=[px[y*160+x] for y in range(10,86) for x in range(x0,x1)]
+                        return len(set(pixels)),sum(max(c)-min(c)>24 for c in pixels)
+                    edges=[bands(5,28),bands(132,155)]
+                    proof={"colors":len(set(px)),"colorful_pixels":colorful,"edge_bands":edges}
+                    quality_score=(colorful,len(set(px)))
+                    if strongest is None or quality_score>strongest[0]: strongest=(quality_score,proof,raw)
+                    if colorful>2400 and proof['colors']>100 and (mode!='wide' or all(colors>25 and n>100 for colors,n in edges)):
+                        selected=(quality_score,proof,raw)
+                        break
+                    if probe in (8,12):
+                        page.keyboard.press('Enter')
+                _,proof,raw=(selected or strongest)
+                print('Visible frame',json.dumps(proof),flush=True)
+                Path('candidate-'+mode+'.png').write_bytes(raw)
+                assert selected is not None, 'No qualifying colored frame or side coverage; blank intro is not gameplay proof'
             finally:
                 print('last logs:',logs[-14:],flush=True)
                 browser.close()
