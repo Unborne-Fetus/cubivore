@@ -20,7 +20,8 @@ base=f'https://github.com/electron/electron/releases/download/v{VERSION}/'
 if not archive.exists(): urllib.request.urlretrieve(base+archive.name,archive)
 checksums=urllib.request.urlopen(base+'SHASUMS256.txt').read().decode()
 import hashlib
-expected=next(line.split()[0] for line in checksums.splitlines() if line.endswith(' '+archive.name))
+expected=next(line.split()[0] for line in checksums.splitlines()
+              if line.split(maxsplit=1)[-1].lstrip('* ')==archive.name)
 if hashlib.sha256(archive.read_bytes()).hexdigest()!=expected:raise SystemExit('Electron checksum mismatch')
 a.output.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(archive) as z:z.extractall(a.output)

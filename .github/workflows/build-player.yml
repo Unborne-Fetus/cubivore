@@ -1,6 +1,11 @@
 name: Build Cubivore player
 on:
   workflow_dispatch:
+    inputs:
+      web_run_id:
+        description: Reuse the web artifact from this run for a Windows packaging retry
+        required: false
+        default: ''
   push:
     branches: [main]
     paths: ['native/**', 'tools/**', 'web/**', 'CMakeLists.txt', '.github/workflows/build-player.yml']
@@ -11,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   web:
+    if: inputs.web_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
@@ -45,6 +51,7 @@ jobs:
           path: dist/web/
   windows:
     needs: web
+    if: always() && (needs.web.result == 'success' || inputs.web_run_id != '')
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -53,6 +60,8 @@ jobs:
         with:
           name: Cubivore-Player-Development-Web
           path: dist/web
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.web_run_id || github.run_id }}
       - run: python tools/package_windows.py
       - name: Check portable application and storage origin
         shell: pwsh
