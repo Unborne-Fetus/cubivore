@@ -18092,6 +18092,7 @@ label_8019BBD4:
     ctx->pc = 0x8019BBD4u;
     // 8019BBD4: mtsprg0    r3
     ppc_mtspr(ctx, 272, ctx->gpr[3], 0x8019BBD4u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8019BBD8u;
     return;
 
@@ -18118,6 +18119,7 @@ label_8019BBE4:
     ctx->pc = 0x8019BBE4u;
     // 8019BBE4: mfsprg0    r4
     ctx->gpr[4] = ppc_mfspr(ctx, 272, 0x8019BBE4u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8019BBE8u;
     return;
 

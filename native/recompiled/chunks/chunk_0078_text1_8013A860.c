@@ -28500,6 +28500,7 @@ label_8013D518:
     ctx->pc = 0x8013D518u;
     // 8013D518: mfhid0    r3
     ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013D518u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8013D51Cu;
     return;
 
@@ -28521,6 +28522,7 @@ label_8013D520:
     ctx->pc = 0x8013D520u;
     // 8013D520: mthid0    r3
     ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013D520u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8013D524u;
     return;
 
@@ -28542,6 +28544,7 @@ label_8013D528:
     ctx->pc = 0x8013D528u;
     // 8013D528: mfl2cr    r3
     ctx->gpr[3] = ppc_mfspr(ctx, 1017, 0x8013D528u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8013D52Cu;
     return;
 
@@ -28563,6 +28566,7 @@ label_8013D530:
     ctx->pc = 0x8013D530u;
     // 8013D530: mtl2cr    r3
     ppc_mtspr(ctx, 1017, ctx->gpr[3], 0x8013D530u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8013D534u;
     return;
 
@@ -28584,6 +28588,7 @@ label_8013D538:
     ctx->pc = 0x8013D538u;
     // 8013D538: mtdec    r3
     ppc_mtspr(ctx, 22, ctx->gpr[3], 0x8013D538u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8013D53Cu;
     return;
 
@@ -28692,6 +28697,7 @@ label_8013D56C:
     ctx->pc = 0x8013D56Cu;
     // 8013D56C: mtwpar    r3
     ppc_mtspr(ctx, 921, ctx->gpr[3], 0x8013D56Cu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8013D570u;
     return;
 
@@ -33135,6 +33141,7 @@ label_8013DDC0:
     ctx->pc = 0x8013DDC0u;
     // 8013DDC0: mtsprg0    r4
     ppc_mtspr(ctx, 272, ctx->gpr[4], 0x8013DDC0u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8013DDC4u;
     return;
 
@@ -33159,6 +33166,7 @@ label_8013DDCC:
     ctx->pc = 0x8013DDCCu;
     // 8013DDCC: mfsprg0    r3
     ctx->gpr[3] = ppc_mfspr(ctx, 272, 0x8013DDCCu);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8013DDD0u;
     return;
 
@@ -33525,6 +33533,7 @@ label_8013DEA4:
     ctx->pc = 0x8013DEA4u;
     // 8013DEA4: mfdsisr    r5
     ctx->gpr[5] = ppc_mfspr(ctx, 18, 0x8013DEA4u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8013DEA8u;
     return;
 
@@ -33532,6 +33541,7 @@ label_8013DEA8:
     ctx->pc = 0x8013DEA8u;
     // 8013DEA8: mfdar    r6
     ctx->gpr[6] = ppc_mfspr(ctx, 19, 0x8013DEA8u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8013DEACu;
     return;
 

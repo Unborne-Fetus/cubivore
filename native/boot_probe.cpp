@@ -17,6 +17,10 @@ int cubivore_dispatch(CPUState*);
 namespace {
 std::array<uint32_t,1024> system_registers{};
 [[noreturn]] void stop(const CPUState* cpu,const char* reason,uint32_t value) {
+    if(const char* path=std::getenv("CUBIVORE_VECTOR_SNAPSHOT")) {
+        std::ofstream snapshot(path,std::ios::binary);
+        snapshot.write(reinterpret_cast<const char*>(cpu->ram),0x3000);
+    }
     std::fprintf(stderr,"CUBIVORE BOOT BLOCKED: %s=0x%08x pc=0x%08x lr=0x%08x timebase=%llu\n",reason,value,cpu->pc,cpu->lr,(unsigned long long)cpu->timebase);
     std::exit(3);
 }

@@ -1,0 +1,36 @@
+name: Build Cubivore player
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['native/**', 'tools/**', 'web/**', 'CMakeLists.txt', '.github/workflows/build-player.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cubivore-player-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '7.0.1'
+      - uses: actions/cache/restore@v4
+        with:
+          path: build/platform/build
+          key: cubivore-webgpu-${{ runner.os }}-emsdk701-${{ github.run_id }}
+          restore-keys: cubivore-webgpu-${{ runner.os }}-emsdk701-
+      - run: python tools/check_static_cpu.py
+      - run: python tools/build_web.py --prepare --parallel 3
+      - uses: actions/cache/save@v4
+        if: always() && !cancelled()
+        with:
+          path: build/platform/build
+          key: cubivore-webgpu-${{ runner.os }}-emsdk701-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cubivore-Player-Development-Web
+          path: dist/web/

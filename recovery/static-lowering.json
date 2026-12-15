@@ -3,1472 +3,1766 @@
     {
       "pc": "0x80003388",
       "expected_word": "0x7c00286c",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x80003388u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x80003388u);",
+      "cycles": 5
     },
     {
       "pc": "0x80003390",
       "expected_word": "0x7c002fac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x80003390u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x80003390u);",
+      "cycles": 4
     },
     {
       "pc": "0x800035fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800035FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800035FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003604",
       "expected_word": "0x7c0017ac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[2], 0x80003604u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[2], 0x80003604u);",
+      "cycles": 4
     },
     {
       "pc": "0x80003608",
       "expected_word": "0x7c5302a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 19, 0x80003608u);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 19, 0x80003608u);",
+      "cycles": 1
     },
     {
       "pc": "0x8000360c",
       "expected_word": "0x7c0013ac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[2], 0x8000360Cu);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[2], 0x8000360Cu);",
+      "cycles": 5
     },
     {
       "pc": "0x80003610",
       "expected_word": "0x7c5142a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80003610u);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80003610u);",
+      "cycles": 1
     },
     {
       "pc": "0x80003614",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003614u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003614u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003618",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003618u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003618u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000361c",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x8000361Cu);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x8000361Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x800036fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800036FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800036FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003700",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003700u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003700u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003704",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003704u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003704u);",
+      "cycles": 2
     },
     {
       "pc": "0x800037fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800037FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800037FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003800",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003800u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003800u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003804",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003804u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003804u);",
+      "cycles": 2
     },
     {
       "pc": "0x800038fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800038FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800038FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003900",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003900u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003900u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003904",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003904u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003904u);",
+      "cycles": 2
     },
     {
       "pc": "0x800039fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800039FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800039FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003a00",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003A00u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003A00u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003a04",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003A04u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003A04u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003afc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003AFCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003AFCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003b00",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003B00u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003B00u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003b04",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003B04u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003B04u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003bfc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003BFCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003BFCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003c00",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003C00u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003C00u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003c04",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003C04u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003C04u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003cfc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003CFCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003CFCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80003d00",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003D00u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003D00u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003d04",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003D04u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003D04u);",
+      "cycles": 2
     },
     {
       "pc": "0x80003ffc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003FFCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003FFCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004000",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004000u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004000u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004004",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004004u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004004u);",
+      "cycles": 2
     },
     {
       "pc": "0x800040fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800040FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800040FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004100",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004100u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004100u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004104",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004104u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004104u);",
+      "cycles": 2
     },
     {
       "pc": "0x800041fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800041FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800041FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004200",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004200u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004200u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004204",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004204u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004204u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000431c",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x8000431Cu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x8000431Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004320",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004320u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004320u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004324",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004324u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004324u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004350",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004350u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004350u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004354",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004354u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004354u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004358",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004358u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004358u);",
+      "cycles": 2
     },
     {
       "pc": "0x800043fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800043FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800043FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004404",
       "expected_word": "0x7c5243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004404u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004404u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004428",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004428u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004428u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000442c",
       "expected_word": "0x7c5242a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000442Cu);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000442Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80004434",
       "expected_word": "0x7c5142a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004434u);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004434u);",
+      "cycles": 1
     },
     {
       "pc": "0x80004438",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004438u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004438u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000443c",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000443Cu);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000443Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004440",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004440u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004440u);",
+      "cycles": 2
     },
     {
       "pc": "0x800044fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800044FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800044FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004504",
       "expected_word": "0x7c5243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004504u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004504u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004528",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004528u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004528u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000452c",
       "expected_word": "0x7c5242a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000452Cu);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000452Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80004534",
       "expected_word": "0x7c5142a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004534u);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004534u);",
+      "cycles": 1
     },
     {
       "pc": "0x80004538",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004538u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004538u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000453c",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000453Cu);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000453Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004540",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004540u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004540u);",
+      "cycles": 2
     },
     {
       "pc": "0x800045fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800045FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800045FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004604",
       "expected_word": "0x7c5243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004604u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004604u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004628",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004628u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004628u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000462c",
       "expected_word": "0x7c5242a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000462Cu);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000462Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80004634",
       "expected_word": "0x7c5142a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004634u);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004634u);",
+      "cycles": 1
     },
     {
       "pc": "0x80004638",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004638u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004638u);",
+      "cycles": 2
     },
     {
       "pc": "0x8000463c",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000463Cu);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000463Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004640",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004640u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004640u);",
+      "cycles": 2
     },
     {
       "pc": "0x800046fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800046FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800046FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004700",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004700u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004700u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004704",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004704u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004704u);",
+      "cycles": 2
     },
     {
       "pc": "0x800047fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800047FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800047FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004800",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004800u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004800u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004804",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004804u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004804u);",
+      "cycles": 2
     },
     {
       "pc": "0x800049fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800049FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800049FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004a00",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004A00u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004A00u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004a04",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004A04u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004A04u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004afc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004AFCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004AFCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80004b00",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004B00u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004B00u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004b04",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004B04u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004B04u);",
+      "cycles": 2
     },
     {
       "pc": "0x80004ffc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004FFCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004FFCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80005000",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005000u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005000u);",
+      "cycles": 2
     },
     {
       "pc": "0x80005004",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005004u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005004u);",
+      "cycles": 2
     },
     {
       "pc": "0x800050fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800050FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800050FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80005100",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005100u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005100u);",
+      "cycles": 2
     },
     {
       "pc": "0x80005104",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005104u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005104u);",
+      "cycles": 2
     },
     {
       "pc": "0x800051fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800051FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800051FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80005200",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005200u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005200u);",
+      "cycles": 2
     },
     {
       "pc": "0x80005204",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005204u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005204u);",
+      "cycles": 2
     },
     {
       "pc": "0x800052fc",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800052FCu);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800052FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80005300",
       "expected_word": "0x7c7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005300u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005300u);",
+      "cycles": 2
     },
     {
       "pc": "0x80005304",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005304u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005304u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013d518",
       "expected_word": "0x7c70faa6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013D518u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013D518u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013d520",
       "expected_word": "0x7c70fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013D520u);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013D520u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013d528",
       "expected_word": "0x7c79faa6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1017, 0x8013D528u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1017, 0x8013D528u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013d530",
       "expected_word": "0x7c79fba6",
-      "native_c": "ppc_mtspr(ctx, 1017, ctx->gpr[3], 0x8013D530u);"
+      "native_c": "ppc_mtspr(ctx, 1017, ctx->gpr[3], 0x8013D530u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013d538",
       "expected_word": "0x7c7603a6",
-      "native_c": "ppc_mtspr(ctx, 22, ctx->gpr[3], 0x8013D538u);"
+      "native_c": "ppc_mtspr(ctx, 22, ctx->gpr[3], 0x8013D538u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013d56c",
       "expected_word": "0x7c79e3a6",
-      "native_c": "ppc_mtspr(ctx, 921, ctx->gpr[3], 0x8013D56Cu);"
+      "native_c": "ppc_mtspr(ctx, 921, ctx->gpr[3], 0x8013D56Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x8013ddc0",
       "expected_word": "0x7c9043a6",
-      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[4], 0x8013DDC0u);"
+      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[4], 0x8013DDC0u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013ddcc",
       "expected_word": "0x7c7042a6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 272, 0x8013DDCCu);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 272, 0x8013DDCCu);",
+      "cycles": 1
     },
     {
       "pc": "0x8013dea4",
       "expected_word": "0x7cb202a6",
-      "native_c": "ctx->gpr[5] = ppc_mfspr(ctx, 18, 0x8013DEA4u);"
+      "native_c": "ctx->gpr[5] = ppc_mfspr(ctx, 18, 0x8013DEA4u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013dea8",
       "expected_word": "0x7cd302a6",
-      "native_c": "ctx->gpr[6] = ppc_mfspr(ctx, 19, 0x8013DEA8u);"
+      "native_c": "ctx->gpr[6] = ppc_mfspr(ctx, 19, 0x8013DEA8u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013ef00",
       "expected_word": "0x7c70faa6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013EF00u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013EF00u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013ef08",
       "expected_word": "0x7c70fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013EF08u);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013EF08u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013ef30",
       "expected_word": "0x7c001bac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[3], 0x8013EF30u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[3], 0x8013EF30u);",
+      "cycles": 5
     },
     {
       "pc": "0x8013ef60",
       "expected_word": "0x7c0018ac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[3], 0x8013EF60u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[3], 0x8013EF60u);",
+      "cycles": 5
     },
     {
       "pc": "0x8013ef94",
       "expected_word": "0x7c00186c",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[3], 0x8013EF94u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[3], 0x8013EF94u);",
+      "cycles": 5
     },
     {
       "pc": "0x8013efc8",
       "expected_word": "0x7c0018ac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[3], 0x8013EFC8u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[3], 0x8013EFC8u);",
+      "cycles": 5
     },
     {
       "pc": "0x8013eff8",
       "expected_word": "0x7c00186c",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[3], 0x8013EFF8u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[3], 0x8013EFF8u);",
+      "cycles": 5
     },
     {
       "pc": "0x8013f028",
       "expected_word": "0x7c001fac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[3], 0x8013F028u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[3], 0x8013F028u);",
+      "cycles": 4
     },
     {
       "pc": "0x8013f040",
       "expected_word": "0x7c70faa6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013F040u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013F040u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013f048",
       "expected_word": "0x7c70fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013F048u);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013F048u);",
+      "cycles": 2
     },
     {
       "pc": "0x8013f054",
       "expected_word": "0x7c70faa6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013F054u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 1008, 0x8013F054u);",
+      "cycles": 1
     },
     {
       "pc": "0x8013f05c",
       "expected_word": "0x7c70fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013F05Cu);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[3], 0x8013F05Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x8013f070",
       "expected_word": "0x7c001bac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[3], 0x8013F070u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[3], 0x8013F070u);",
+      "cycles": 5
     },
     {
       "pc": "0x80140a0c",
       "expected_word": "0x7cf883a6",
-      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[7], 0x80140A0Cu);"
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[7], 0x80140A0Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a10",
       "expected_word": "0x7c9983a6",
-      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[4], 0x80140A10u);"
+      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[4], 0x80140A10u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a14",
       "expected_word": "0x7c7883a6",
-      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[3], 0x80140A14u);"
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[3], 0x80140A14u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a1c",
       "expected_word": "0x7cf083a6",
-      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[7], 0x80140A1Cu);"
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[7], 0x80140A1Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a20",
       "expected_word": "0x7c9183a6",
-      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[4], 0x80140A20u);"
+      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[4], 0x80140A20u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a24",
       "expected_word": "0x7c7083a6",
-      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[3], 0x80140A24u);"
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[3], 0x80140A24u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a2c",
       "expected_word": "0x7cfc83a6",
-      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[7], 0x80140A2Cu);"
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[7], 0x80140A2Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a30",
       "expected_word": "0x7cdd83a6",
-      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[6], 0x80140A30u);"
+      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[6], 0x80140A30u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a34",
       "expected_word": "0x7cbc83a6",
-      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[5], 0x80140A34u);"
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[5], 0x80140A34u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a3c",
       "expected_word": "0x7cf483a6",
-      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[7], 0x80140A3Cu);"
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[7], 0x80140A3Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a40",
       "expected_word": "0x7cd583a6",
-      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[6], 0x80140A40u);"
+      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[6], 0x80140A40u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a44",
       "expected_word": "0x7cb483a6",
-      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[5], 0x80140A44u);"
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[5], 0x80140A44u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a8c",
       "expected_word": "0x7cf883a6",
-      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[7], 0x80140A8Cu);"
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[7], 0x80140A8Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a90",
       "expected_word": "0x7c9983a6",
-      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[4], 0x80140A90u);"
+      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[4], 0x80140A90u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a94",
       "expected_word": "0x7c7883a6",
-      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[3], 0x80140A94u);"
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[3], 0x80140A94u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140a9c",
       "expected_word": "0x7cf083a6",
-      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[7], 0x80140A9Cu);"
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[7], 0x80140A9Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140aa0",
       "expected_word": "0x7c9183a6",
-      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[4], 0x80140AA0u);"
+      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[4], 0x80140AA0u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140aa4",
       "expected_word": "0x7c7083a6",
-      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[3], 0x80140AA4u);"
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[3], 0x80140AA4u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140aac",
       "expected_word": "0x7cfc83a6",
-      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[7], 0x80140AACu);"
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[7], 0x80140AACu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140ab0",
       "expected_word": "0x7cdd83a6",
-      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[6], 0x80140AB0u);"
+      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[6], 0x80140AB0u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140ab4",
       "expected_word": "0x7cbc83a6",
-      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[5], 0x80140AB4u);"
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[5], 0x80140AB4u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140abc",
       "expected_word": "0x7cf483a6",
-      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[7], 0x80140ABCu);"
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[7], 0x80140ABCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80140ac0",
       "expected_word": "0x7cd583a6",
-      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[6], 0x80140AC0u);"
+      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[6], 0x80140AC0u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140ac4",
       "expected_word": "0x7cb483a6",
-      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[5], 0x80140AC4u);"
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[5], 0x80140AC4u);",
+      "cycles": 2
     },
     {
       "pc": "0x80140f20",
       "expected_word": "0x7d10faa6",
-      "native_c": "ctx->gpr[8] = ppc_mfspr(ctx, 1008, 0x80140F20u);"
+      "native_c": "ctx->gpr[8] = ppc_mfspr(ctx, 1008, 0x80140F20u);",
+      "cycles": 1
     },
     {
       "pc": "0x80140f28",
       "expected_word": "0x7d10fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[8], 0x80140F28u);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[8], 0x80140F28u);",
+      "cycles": 2
     },
     {
       "pc": "0x80142054",
       "expected_word": "0x7d30faa6",
-      "native_c": "ctx->gpr[9] = ppc_mfspr(ctx, 1008, 0x80142054u);"
+      "native_c": "ctx->gpr[9] = ppc_mfspr(ctx, 1008, 0x80142054u);",
+      "cycles": 1
     },
     {
       "pc": "0x8014205c",
       "expected_word": "0x7d50fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[10], 0x8014205Cu);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[10], 0x8014205Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80142068",
       "expected_word": "0x7d30fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[9], 0x80142068u);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[9], 0x80142068u);",
+      "cycles": 2
     },
     {
       "pc": "0x801603dc",
       "expected_word": "0x7c00286c",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x801603DCu);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x801603DCu);",
+      "cycles": 5
     },
     {
       "pc": "0x801603e0",
       "expected_word": "0x7c0028ac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[5], 0x801603E0u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_DCBF, 0u + ctx->gpr[5], 0x801603E0u);",
+      "cycles": 5
     },
     {
       "pc": "0x801603e8",
       "expected_word": "0x7c002fac",
-      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x801603E8u);"
+      "native_c": "ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x801603E8u);",
+      "cycles": 4
     },
     {
       "pc": "0x80160510",
       "expected_word": "0x7c9342a6",
-      "native_c": "ctx->gpr[4] = ppc_mfspr(ctx, 275, 0x80160510u);"
+      "native_c": "ctx->gpr[4] = ppc_mfspr(ctx, 275, 0x80160510u);",
+      "cycles": 1
     },
     {
       "pc": "0x80160518",
       "expected_word": "0x7c5343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[2], 0x80160518u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[2], 0x80160518u);",
+      "cycles": 2
     },
     {
       "pc": "0x80160600",
       "expected_word": "0x7c1142a6",
-      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 273, 0x80160600u);"
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 273, 0x80160600u);",
+      "cycles": 1
     },
     {
       "pc": "0x80160610",
       "expected_word": "0x7c1242a6",
-      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 274, 0x80160610u);"
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 274, 0x80160610u);",
+      "cycles": 1
     },
     {
       "pc": "0x80160624",
       "expected_word": "0x7fb342a6",
-      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 275, 0x80160624u);"
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 275, 0x80160624u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016067c",
       "expected_word": "0x7c1203a6",
-      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[0], 0x8016067Cu);"
+      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[0], 0x8016067Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80160684",
       "expected_word": "0x7c1303a6",
-      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[0], 0x80160684u);"
+      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[0], 0x80160684u);",
+      "cycles": 2
     },
     {
       "pc": "0x80160724",
       "expected_word": "0x7c7342a6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 275, 0x80160724u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 275, 0x80160724u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016072c",
       "expected_word": "0x7c5142a6",
-      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x8016072Cu);"
+      "native_c": "ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x8016072Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80160730",
       "expected_word": "0x7c7242a6",
-      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 274, 0x80160730u);"
+      "native_c": "ctx->gpr[3] = ppc_mfspr(ctx, 274, 0x80160730u);",
+      "cycles": 1
     },
     {
       "pc": "0x80160764",
       "expected_word": "0x7c1202a6",
-      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 18, 0x80160764u);"
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 18, 0x80160764u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016076c",
       "expected_word": "0x7c1302a6",
-      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 19, 0x8016076Cu);"
+      "native_c": "ctx->gpr[0] = ppc_mfspr(ctx, 19, 0x8016076Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80160830",
       "expected_word": "0x7c1203a6",
-      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[0], 0x80160830u);"
+      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[0], 0x80160830u);",
+      "cycles": 2
     },
     {
       "pc": "0x80160838",
       "expected_word": "0x7c1303a6",
-      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[0], 0x80160838u);"
+      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[0], 0x80160838u);",
+      "cycles": 2
     },
     {
       "pc": "0x80161dd0",
       "expected_word": "0x7c12fba6",
-      "native_c": "ppc_mtspr(ctx, 1010, ctx->gpr[0], 0x80161DD0u);"
+      "native_c": "ppc_mtspr(ctx, 1010, ctx->gpr[0], 0x80161DD0u);",
+      "cycles": 2
     },
     {
       "pc": "0x80161dd4",
       "expected_word": "0x7c15fba6",
-      "native_c": "ppc_mtspr(ctx, 1013, ctx->gpr[0], 0x80161DD4u);"
+      "native_c": "ppc_mtspr(ctx, 1013, ctx->gpr[0], 0x80161DD4u);",
+      "cycles": 2
     },
     {
       "pc": "0x80161f04",
       "expected_word": "0x7d90faa6",
-      "native_c": "ctx->gpr[12] = ppc_mfspr(ctx, 1008, 0x80161F04u);"
+      "native_c": "ctx->gpr[12] = ppc_mfspr(ctx, 1008, 0x80161F04u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f08",
       "expected_word": "0x7db1faa6",
-      "native_c": "ctx->gpr[13] = ppc_mfspr(ctx, 1009, 0x80161F08u);"
+      "native_c": "ctx->gpr[13] = ppc_mfspr(ctx, 1009, 0x80161F08u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f10",
       "expected_word": "0x7dff42a6",
-      "native_c": "ctx->gpr[15] = ppc_mfspr(ctx, 287, 0x80161F10u);"
+      "native_c": "ctx->gpr[15] = ppc_mfspr(ctx, 287, 0x80161F10u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f14",
       "expected_word": "0x7e1082a6",
-      "native_c": "ctx->gpr[16] = ppc_mfspr(ctx, 528, 0x80161F14u);"
+      "native_c": "ctx->gpr[16] = ppc_mfspr(ctx, 528, 0x80161F14u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f18",
       "expected_word": "0x7e3182a6",
-      "native_c": "ctx->gpr[17] = ppc_mfspr(ctx, 529, 0x80161F18u);"
+      "native_c": "ctx->gpr[17] = ppc_mfspr(ctx, 529, 0x80161F18u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f1c",
       "expected_word": "0x7e5282a6",
-      "native_c": "ctx->gpr[18] = ppc_mfspr(ctx, 530, 0x80161F1Cu);"
+      "native_c": "ctx->gpr[18] = ppc_mfspr(ctx, 530, 0x80161F1Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f20",
       "expected_word": "0x7e7382a6",
-      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 531, 0x80161F20u);"
+      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 531, 0x80161F20u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f24",
       "expected_word": "0x7e9482a6",
-      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 532, 0x80161F24u);"
+      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 532, 0x80161F24u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f28",
       "expected_word": "0x7eb582a6",
-      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 533, 0x80161F28u);"
+      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 533, 0x80161F28u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f2c",
       "expected_word": "0x7ed682a6",
-      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 534, 0x80161F2Cu);"
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 534, 0x80161F2Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f30",
       "expected_word": "0x7ef782a6",
-      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 535, 0x80161F30u);"
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 535, 0x80161F30u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f34",
       "expected_word": "0x7f1882a6",
-      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 536, 0x80161F34u);"
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 536, 0x80161F34u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f38",
       "expected_word": "0x7f3982a6",
-      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 537, 0x80161F38u);"
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 537, 0x80161F38u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f3c",
       "expected_word": "0x7f5a82a6",
-      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 538, 0x80161F3Cu);"
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 538, 0x80161F3Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f40",
       "expected_word": "0x7f7b82a6",
-      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 539, 0x80161F40u);"
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 539, 0x80161F40u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f44",
       "expected_word": "0x7f9c82a6",
-      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 540, 0x80161F44u);"
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 540, 0x80161F44u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f48",
       "expected_word": "0x7fbd82a6",
-      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 541, 0x80161F48u);"
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 541, 0x80161F48u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f4c",
       "expected_word": "0x7fde82a6",
-      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 542, 0x80161F4Cu);"
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 542, 0x80161F4Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f50",
       "expected_word": "0x7fff82a6",
-      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 543, 0x80161F50u);"
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 543, 0x80161F50u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f58",
       "expected_word": "0x7ed902a6",
-      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 25, 0x80161F58u);"
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 25, 0x80161F58u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f5c",
       "expected_word": "0x7ef302a6",
-      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 19, 0x80161F5Cu);"
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 19, 0x80161F5Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f60",
       "expected_word": "0x7f1202a6",
-      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 18, 0x80161F60u);"
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 18, 0x80161F60u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f64",
       "expected_word": "0x7f3042a6",
-      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 272, 0x80161F64u);"
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 272, 0x80161F64u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f68",
       "expected_word": "0x7f5142a6",
-      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 273, 0x80161F68u);"
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 273, 0x80161F68u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f6c",
       "expected_word": "0x7f7242a6",
-      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 274, 0x80161F6Cu);"
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 274, 0x80161F6Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f70",
       "expected_word": "0x7f9342a6",
-      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 275, 0x80161F70u);"
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 275, 0x80161F70u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161f78",
       "expected_word": "0x7fd2faa6",
-      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1010, 0x80161F78u);"
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1010, 0x80161F78u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fa8",
       "expected_word": "0x7fb9e2a6",
-      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 921, 0x80161FA8u);"
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 921, 0x80161FA8u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fac",
       "expected_word": "0x7fdae2a6",
-      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 922, 0x80161FACu);"
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 922, 0x80161FACu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fb0",
       "expected_word": "0x7ffbe2a6",
-      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 923, 0x80161FB0u);"
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 923, 0x80161FB0u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fbc",
       "expected_word": "0x7e00eaa6",
-      "native_c": "ctx->gpr[16] = ppc_mfspr(ctx, 928, 0x80161FBCu);"
+      "native_c": "ctx->gpr[16] = ppc_mfspr(ctx, 928, 0x80161FBCu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fc0",
       "expected_word": "0x7e27eaa6",
-      "native_c": "ctx->gpr[17] = ppc_mfspr(ctx, 935, 0x80161FC0u);"
+      "native_c": "ctx->gpr[17] = ppc_mfspr(ctx, 935, 0x80161FC0u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fc4",
       "expected_word": "0x7e48eaa6",
-      "native_c": "ctx->gpr[18] = ppc_mfspr(ctx, 936, 0x80161FC4u);"
+      "native_c": "ctx->gpr[18] = ppc_mfspr(ctx, 936, 0x80161FC4u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fc8",
       "expected_word": "0x7e69eaa6",
-      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 937, 0x80161FC8u);"
+      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 937, 0x80161FC8u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fcc",
       "expected_word": "0x7e8aeaa6",
-      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 938, 0x80161FCCu);"
+      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 938, 0x80161FCCu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fd0",
       "expected_word": "0x7eabeaa6",
-      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 939, 0x80161FD0u);"
+      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 939, 0x80161FD0u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fd4",
       "expected_word": "0x7ecceaa6",
-      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 940, 0x80161FD4u);"
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 940, 0x80161FD4u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fd8",
       "expected_word": "0x7eedeaa6",
-      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 941, 0x80161FD8u);"
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 941, 0x80161FD8u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fdc",
       "expected_word": "0x7f0eeaa6",
-      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 942, 0x80161FDCu);"
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 942, 0x80161FDCu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fe0",
       "expected_word": "0x7f2feaa6",
-      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 943, 0x80161FE0u);"
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 943, 0x80161FE0u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fe4",
       "expected_word": "0x7f50eaa6",
-      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 944, 0x80161FE4u);"
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 944, 0x80161FE4u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fe8",
       "expected_word": "0x7f77eaa6",
-      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 951, 0x80161FE8u);"
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 951, 0x80161FE8u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161fec",
       "expected_word": "0x7f9feaa6",
-      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 959, 0x80161FECu);"
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 959, 0x80161FECu);",
+      "cycles": 1
     },
     {
       "pc": "0x80161ff0",
       "expected_word": "0x7fb6faa6",
-      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 1014, 0x80161FF0u);"
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 1014, 0x80161FF0u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161ff4",
       "expected_word": "0x7fd7faa6",
-      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1015, 0x80161FF4u);"
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1015, 0x80161FF4u);",
+      "cycles": 1
     },
     {
       "pc": "0x80161ff8",
       "expected_word": "0x7ffffaa6",
-      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 1023, 0x80161FF8u);"
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 1023, 0x80161FF8u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162000",
       "expected_word": "0x7e75faa6",
-      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 1013, 0x80162000u);"
+      "native_c": "ctx->gpr[19] = ppc_mfspr(ctx, 1013, 0x80162000u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162004",
       "expected_word": "0x7e99eaa6",
-      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 953, 0x80162004u);"
+      "native_c": "ctx->gpr[20] = ppc_mfspr(ctx, 953, 0x80162004u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162008",
       "expected_word": "0x7ebaeaa6",
-      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 954, 0x80162008u);"
+      "native_c": "ctx->gpr[21] = ppc_mfspr(ctx, 954, 0x80162008u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016200c",
       "expected_word": "0x7eddeaa6",
-      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 957, 0x8016200Cu);"
+      "native_c": "ctx->gpr[22] = ppc_mfspr(ctx, 957, 0x8016200Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80162010",
       "expected_word": "0x7efeeaa6",
-      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 958, 0x80162010u);"
+      "native_c": "ctx->gpr[23] = ppc_mfspr(ctx, 958, 0x80162010u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162014",
       "expected_word": "0x7f1beaa6",
-      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 955, 0x80162014u);"
+      "native_c": "ctx->gpr[24] = ppc_mfspr(ctx, 955, 0x80162014u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162018",
       "expected_word": "0x7f38eaa6",
-      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 952, 0x80162018u);"
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 952, 0x80162018u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016201c",
       "expected_word": "0x7f5ceaa6",
-      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 956, 0x8016201Cu);"
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 956, 0x8016201Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80162020",
       "expected_word": "0x7f7cfaa6",
-      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 1020, 0x80162020u);"
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 1020, 0x80162020u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162024",
       "expected_word": "0x7f9dfaa6",
-      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 1021, 0x80162024u);"
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 1021, 0x80162024u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162028",
       "expected_word": "0x7fbefaa6",
-      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 1022, 0x80162028u);"
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 1022, 0x80162028u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016202c",
       "expected_word": "0x7fdbfaa6",
-      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1019, 0x8016202Cu);"
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 1019, 0x8016202Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80162030",
       "expected_word": "0x7ff9faa6",
-      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 1017, 0x80162030u);"
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 1017, 0x80162030u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016203c",
       "expected_word": "0x7f30f2a6",
-      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 976, 0x8016203Cu);"
+      "native_c": "ctx->gpr[25] = ppc_mfspr(ctx, 976, 0x8016203Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80162040",
       "expected_word": "0x7f51f2a6",
-      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 977, 0x80162040u);"
+      "native_c": "ctx->gpr[26] = ppc_mfspr(ctx, 977, 0x80162040u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162044",
       "expected_word": "0x7f72f2a6",
-      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 978, 0x80162044u);"
+      "native_c": "ctx->gpr[27] = ppc_mfspr(ctx, 978, 0x80162044u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162048",
       "expected_word": "0x7f93f2a6",
-      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 979, 0x80162048u);"
+      "native_c": "ctx->gpr[28] = ppc_mfspr(ctx, 979, 0x80162048u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016204c",
       "expected_word": "0x7fb4f2a6",
-      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 980, 0x8016204Cu);"
+      "native_c": "ctx->gpr[29] = ppc_mfspr(ctx, 980, 0x8016204Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x80162050",
       "expected_word": "0x7fd5f2a6",
-      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 981, 0x80162050u);"
+      "native_c": "ctx->gpr[30] = ppc_mfspr(ctx, 981, 0x80162050u);",
+      "cycles": 1
     },
     {
       "pc": "0x80162054",
       "expected_word": "0x7ff6f2a6",
-      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 982, 0x80162054u);"
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 982, 0x80162054u);",
+      "cycles": 1
     },
     {
       "pc": "0x8016205c",
       "expected_word": "0x7ff602a6",
-      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 22, 0x8016205Cu);"
+      "native_c": "ctx->gpr[31] = ppc_mfspr(ctx, 22, 0x8016205Cu);",
+      "cycles": 1
     },
     {
       "pc": "0x8016209c",
       "expected_word": "0x7f1c43a6",
-      "native_c": "ppc_mtspr(ctx, 284, ctx->gpr[24], 0x8016209Cu);"
+      "native_c": "ppc_mtspr(ctx, 284, ctx->gpr[24], 0x8016209Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x801620a0",
       "expected_word": "0x7f3d43a6",
-      "native_c": "ppc_mtspr(ctx, 285, ctx->gpr[25], 0x801620A0u);"
+      "native_c": "ppc_mtspr(ctx, 285, ctx->gpr[25], 0x801620A0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620cc",
       "expected_word": "0x7fdae3a6",
-      "native_c": "ppc_mtspr(ctx, 922, ctx->gpr[30], 0x801620CCu);"
+      "native_c": "ppc_mtspr(ctx, 922, ctx->gpr[30], 0x801620CCu);",
+      "cycles": 2
     },
     {
       "pc": "0x801620d0",
       "expected_word": "0x7ffbe3a6",
-      "native_c": "ppc_mtspr(ctx, 923, ctx->gpr[31], 0x801620D0u);"
+      "native_c": "ppc_mtspr(ctx, 923, ctx->gpr[31], 0x801620D0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620dc",
       "expected_word": "0x7f50eba6",
-      "native_c": "ppc_mtspr(ctx, 944, ctx->gpr[26], 0x801620DCu);"
+      "native_c": "ppc_mtspr(ctx, 944, ctx->gpr[26], 0x801620DCu);",
+      "cycles": 2
     },
     {
       "pc": "0x801620e0",
       "expected_word": "0x7f77eba6",
-      "native_c": "ppc_mtspr(ctx, 951, ctx->gpr[27], 0x801620E0u);"
+      "native_c": "ppc_mtspr(ctx, 951, ctx->gpr[27], 0x801620E0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620e4",
       "expected_word": "0x7fb6fba6",
-      "native_c": "ppc_mtspr(ctx, 1014, ctx->gpr[29], 0x801620E4u);"
+      "native_c": "ppc_mtspr(ctx, 1014, ctx->gpr[29], 0x801620E4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620e8",
       "expected_word": "0x7fd7fba6",
-      "native_c": "ppc_mtspr(ctx, 1015, ctx->gpr[30], 0x801620E8u);"
+      "native_c": "ppc_mtspr(ctx, 1015, ctx->gpr[30], 0x801620E8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620ec",
       "expected_word": "0x7ffffba6",
-      "native_c": "ppc_mtspr(ctx, 1023, ctx->gpr[31], 0x801620ECu);"
+      "native_c": "ppc_mtspr(ctx, 1023, ctx->gpr[31], 0x801620ECu);",
+      "cycles": 2
     },
     {
       "pc": "0x801620f4",
       "expected_word": "0x7e75fba6",
-      "native_c": "ppc_mtspr(ctx, 1013, ctx->gpr[19], 0x801620F4u);"
+      "native_c": "ppc_mtspr(ctx, 1013, ctx->gpr[19], 0x801620F4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620f8",
       "expected_word": "0x7e99eba6",
-      "native_c": "ppc_mtspr(ctx, 953, ctx->gpr[20], 0x801620F8u);"
+      "native_c": "ppc_mtspr(ctx, 953, ctx->gpr[20], 0x801620F8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801620fc",
       "expected_word": "0x7ebaeba6",
-      "native_c": "ppc_mtspr(ctx, 954, ctx->gpr[21], 0x801620FCu);"
+      "native_c": "ppc_mtspr(ctx, 954, ctx->gpr[21], 0x801620FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80162100",
       "expected_word": "0x7eddeba6",
-      "native_c": "ppc_mtspr(ctx, 957, ctx->gpr[22], 0x80162100u);"
+      "native_c": "ppc_mtspr(ctx, 957, ctx->gpr[22], 0x80162100u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162104",
       "expected_word": "0x7efeeba6",
-      "native_c": "ppc_mtspr(ctx, 958, ctx->gpr[23], 0x80162104u);"
+      "native_c": "ppc_mtspr(ctx, 958, ctx->gpr[23], 0x80162104u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162108",
       "expected_word": "0x7f1beba6",
-      "native_c": "ppc_mtspr(ctx, 955, ctx->gpr[24], 0x80162108u);"
+      "native_c": "ppc_mtspr(ctx, 955, ctx->gpr[24], 0x80162108u);",
+      "cycles": 2
     },
     {
       "pc": "0x8016210c",
       "expected_word": "0x7f38eba6",
-      "native_c": "ppc_mtspr(ctx, 952, ctx->gpr[25], 0x8016210Cu);"
+      "native_c": "ppc_mtspr(ctx, 952, ctx->gpr[25], 0x8016210Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80162110",
       "expected_word": "0x7f5ceba6",
-      "native_c": "ppc_mtspr(ctx, 956, ctx->gpr[26], 0x80162110u);"
+      "native_c": "ppc_mtspr(ctx, 956, ctx->gpr[26], 0x80162110u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162114",
       "expected_word": "0x7f7cfba6",
-      "native_c": "ppc_mtspr(ctx, 1020, ctx->gpr[27], 0x80162114u);"
+      "native_c": "ppc_mtspr(ctx, 1020, ctx->gpr[27], 0x80162114u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162118",
       "expected_word": "0x7f9dfba6",
-      "native_c": "ppc_mtspr(ctx, 1021, ctx->gpr[28], 0x80162118u);"
+      "native_c": "ppc_mtspr(ctx, 1021, ctx->gpr[28], 0x80162118u);",
+      "cycles": 2
     },
     {
       "pc": "0x8016211c",
       "expected_word": "0x7fbefba6",
-      "native_c": "ppc_mtspr(ctx, 1022, ctx->gpr[29], 0x8016211Cu);"
+      "native_c": "ppc_mtspr(ctx, 1022, ctx->gpr[29], 0x8016211Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80162120",
       "expected_word": "0x7fdbfba6",
-      "native_c": "ppc_mtspr(ctx, 1019, ctx->gpr[30], 0x80162120u);"
+      "native_c": "ppc_mtspr(ctx, 1019, ctx->gpr[30], 0x80162120u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162124",
       "expected_word": "0x7ff9fba6",
-      "native_c": "ppc_mtspr(ctx, 1017, ctx->gpr[31], 0x80162124u);"
+      "native_c": "ppc_mtspr(ctx, 1017, ctx->gpr[31], 0x80162124u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162138",
       "expected_word": "0x7f5603a6",
-      "native_c": "ppc_mtspr(ctx, 22, ctx->gpr[26], 0x80162138u);"
+      "native_c": "ppc_mtspr(ctx, 22, ctx->gpr[26], 0x80162138u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162140",
       "expected_word": "0x7f30f3a6",
-      "native_c": "ppc_mtspr(ctx, 976, ctx->gpr[25], 0x80162140u);"
+      "native_c": "ppc_mtspr(ctx, 976, ctx->gpr[25], 0x80162140u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162144",
       "expected_word": "0x7f51f3a6",
-      "native_c": "ppc_mtspr(ctx, 977, ctx->gpr[26], 0x80162144u);"
+      "native_c": "ppc_mtspr(ctx, 977, ctx->gpr[26], 0x80162144u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162148",
       "expected_word": "0x7f72f3a6",
-      "native_c": "ppc_mtspr(ctx, 978, ctx->gpr[27], 0x80162148u);"
+      "native_c": "ppc_mtspr(ctx, 978, ctx->gpr[27], 0x80162148u);",
+      "cycles": 2
     },
     {
       "pc": "0x8016214c",
       "expected_word": "0x7f93f3a6",
-      "native_c": "ppc_mtspr(ctx, 979, ctx->gpr[28], 0x8016214Cu);"
+      "native_c": "ppc_mtspr(ctx, 979, ctx->gpr[28], 0x8016214Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80162150",
       "expected_word": "0x7fb4f3a6",
-      "native_c": "ppc_mtspr(ctx, 980, ctx->gpr[29], 0x80162150u);"
+      "native_c": "ppc_mtspr(ctx, 980, ctx->gpr[29], 0x80162150u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162154",
       "expected_word": "0x7fd5f3a6",
-      "native_c": "ppc_mtspr(ctx, 981, ctx->gpr[30], 0x80162154u);"
+      "native_c": "ppc_mtspr(ctx, 981, ctx->gpr[30], 0x80162154u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162158",
       "expected_word": "0x7ff6f3a6",
-      "native_c": "ppc_mtspr(ctx, 982, ctx->gpr[31], 0x80162158u);"
+      "native_c": "ppc_mtspr(ctx, 982, ctx->gpr[31], 0x80162158u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621a4",
       "expected_word": "0x7d90fba6",
-      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[12], 0x801621A4u);"
+      "native_c": "ppc_mtspr(ctx, 1008, ctx->gpr[12], 0x801621A4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621a8",
       "expected_word": "0x7db1fba6",
-      "native_c": "ppc_mtspr(ctx, 1009, ctx->gpr[13], 0x801621A8u);"
+      "native_c": "ppc_mtspr(ctx, 1009, ctx->gpr[13], 0x801621A8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621b0",
       "expected_word": "0x7dff43a6",
-      "native_c": "ppc_mtspr(ctx, 287, ctx->gpr[15], 0x801621B0u);"
+      "native_c": "ppc_mtspr(ctx, 287, ctx->gpr[15], 0x801621B0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621b4",
       "expected_word": "0x7e1083a6",
-      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[16], 0x801621B4u);"
+      "native_c": "ppc_mtspr(ctx, 528, ctx->gpr[16], 0x801621B4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621b8",
       "expected_word": "0x7e3183a6",
-      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[17], 0x801621B8u);"
+      "native_c": "ppc_mtspr(ctx, 529, ctx->gpr[17], 0x801621B8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621bc",
       "expected_word": "0x7e5283a6",
-      "native_c": "ppc_mtspr(ctx, 530, ctx->gpr[18], 0x801621BCu);"
+      "native_c": "ppc_mtspr(ctx, 530, ctx->gpr[18], 0x801621BCu);",
+      "cycles": 2
     },
     {
       "pc": "0x801621c0",
       "expected_word": "0x7e7383a6",
-      "native_c": "ppc_mtspr(ctx, 531, ctx->gpr[19], 0x801621C0u);"
+      "native_c": "ppc_mtspr(ctx, 531, ctx->gpr[19], 0x801621C0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621c4",
       "expected_word": "0x7e9483a6",
-      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[20], 0x801621C4u);"
+      "native_c": "ppc_mtspr(ctx, 532, ctx->gpr[20], 0x801621C4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621c8",
       "expected_word": "0x7eb583a6",
-      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[21], 0x801621C8u);"
+      "native_c": "ppc_mtspr(ctx, 533, ctx->gpr[21], 0x801621C8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621cc",
       "expected_word": "0x7ed683a6",
-      "native_c": "ppc_mtspr(ctx, 534, ctx->gpr[22], 0x801621CCu);"
+      "native_c": "ppc_mtspr(ctx, 534, ctx->gpr[22], 0x801621CCu);",
+      "cycles": 2
     },
     {
       "pc": "0x801621d0",
       "expected_word": "0x7ef783a6",
-      "native_c": "ppc_mtspr(ctx, 535, ctx->gpr[23], 0x801621D0u);"
+      "native_c": "ppc_mtspr(ctx, 535, ctx->gpr[23], 0x801621D0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621d4",
       "expected_word": "0x7f1883a6",
-      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[24], 0x801621D4u);"
+      "native_c": "ppc_mtspr(ctx, 536, ctx->gpr[24], 0x801621D4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621d8",
       "expected_word": "0x7f3983a6",
-      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[25], 0x801621D8u);"
+      "native_c": "ppc_mtspr(ctx, 537, ctx->gpr[25], 0x801621D8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621dc",
       "expected_word": "0x7f5a83a6",
-      "native_c": "ppc_mtspr(ctx, 538, ctx->gpr[26], 0x801621DCu);"
+      "native_c": "ppc_mtspr(ctx, 538, ctx->gpr[26], 0x801621DCu);",
+      "cycles": 2
     },
     {
       "pc": "0x801621e0",
       "expected_word": "0x7f7b83a6",
-      "native_c": "ppc_mtspr(ctx, 539, ctx->gpr[27], 0x801621E0u);"
+      "native_c": "ppc_mtspr(ctx, 539, ctx->gpr[27], 0x801621E0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621e4",
       "expected_word": "0x7f9c83a6",
-      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[28], 0x801621E4u);"
+      "native_c": "ppc_mtspr(ctx, 540, ctx->gpr[28], 0x801621E4u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621e8",
       "expected_word": "0x7fbd83a6",
-      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[29], 0x801621E8u);"
+      "native_c": "ppc_mtspr(ctx, 541, ctx->gpr[29], 0x801621E8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621ec",
       "expected_word": "0x7fde83a6",
-      "native_c": "ppc_mtspr(ctx, 542, ctx->gpr[30], 0x801621ECu);"
+      "native_c": "ppc_mtspr(ctx, 542, ctx->gpr[30], 0x801621ECu);",
+      "cycles": 2
     },
     {
       "pc": "0x801621f0",
       "expected_word": "0x7fff83a6",
-      "native_c": "ppc_mtspr(ctx, 543, ctx->gpr[31], 0x801621F0u);"
+      "native_c": "ppc_mtspr(ctx, 543, ctx->gpr[31], 0x801621F0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621f8",
       "expected_word": "0x7ed903a6",
-      "native_c": "ppc_mtspr(ctx, 25, ctx->gpr[22], 0x801621F8u);"
+      "native_c": "ppc_mtspr(ctx, 25, ctx->gpr[22], 0x801621F8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801621fc",
       "expected_word": "0x7ef303a6",
-      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[23], 0x801621FCu);"
+      "native_c": "ppc_mtspr(ctx, 19, ctx->gpr[23], 0x801621FCu);",
+      "cycles": 2
     },
     {
       "pc": "0x80162200",
       "expected_word": "0x7f1203a6",
-      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[24], 0x80162200u);"
+      "native_c": "ppc_mtspr(ctx, 18, ctx->gpr[24], 0x80162200u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162204",
       "expected_word": "0x7f3043a6",
-      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[25], 0x80162204u);"
+      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[25], 0x80162204u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162208",
       "expected_word": "0x7f5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[26], 0x80162208u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[26], 0x80162208u);",
+      "cycles": 2
     },
     {
       "pc": "0x8016220c",
       "expected_word": "0x7f7243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[27], 0x8016220Cu);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[27], 0x8016220Cu);",
+      "cycles": 2
     },
     {
       "pc": "0x80162210",
       "expected_word": "0x7f9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[28], 0x80162210u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[28], 0x80162210u);",
+      "cycles": 2
     },
     {
       "pc": "0x80162214",
       "expected_word": "0x7fd2fba6",
-      "native_c": "ppc_mtspr(ctx, 1010, ctx->gpr[30], 0x80162214u);"
+      "native_c": "ppc_mtspr(ctx, 1010, ctx->gpr[30], 0x80162214u);",
+      "cycles": 2
     },
     {
       "pc": "0x801622d0",
       "expected_word": "0x7c5143a6",
-      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x801622D0u);"
+      "native_c": "ppc_mtspr(ctx, 273, ctx->gpr[2], 0x801622D0u);",
+      "cycles": 2
     },
     {
       "pc": "0x801622d8",
       "expected_word": "0x7c9243a6",
-      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[4], 0x801622D8u);"
+      "native_c": "ppc_mtspr(ctx, 274, ctx->gpr[4], 0x801622D8u);",
+      "cycles": 2
     },
     {
       "pc": "0x801622e0",
       "expected_word": "0x7c9343a6",
-      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x801622E0u);"
+      "native_c": "ppc_mtspr(ctx, 275, ctx->gpr[4], 0x801622E0u);",
+      "cycles": 2
     },
     {
       "pc": "0x8019bbd4",
       "expected_word": "0x7c7043a6",
-      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[3], 0x8019BBD4u);"
+      "native_c": "ppc_mtspr(ctx, 272, ctx->gpr[3], 0x8019BBD4u);",
+      "cycles": 2
     },
     {
       "pc": "0x8019bbe4",
       "expected_word": "0x7c9042a6",
-      "native_c": "ctx->gpr[4] = ppc_mfspr(ctx, 272, 0x8019BBE4u);"
+      "native_c": "ctx->gpr[4] = ppc_mfspr(ctx, 272, 0x8019BBE4u);",
+      "cycles": 1
     }
   ]
 }

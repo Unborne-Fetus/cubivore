@@ -4138,6 +4138,7 @@ label_80003388:
     ctx->pc = 0x80003388u;
     // 80003388: dcbst    0, r5
     ppc_cache_control(ctx, PPC_CACHE_DCBST, 0u + ctx->gpr[5], 0x80003388u);
+    ctx->downcount -= 5;
     if (!ctx->exception) ctx->pc = 0x8000338Cu;
     return;
 
@@ -4151,6 +4152,7 @@ label_80003390:
     ctx->pc = 0x80003390u;
     // 80003390: icbi    0, r5
     ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[5], 0x80003390u);
+    ctx->downcount -= 4;
     if (!ctx->exception) ctx->pc = 0x80003394u;
     return;
 
@@ -5084,6 +5086,7 @@ label_800035FC:
     ctx->pc = 0x800035FCu;
     // 800035FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800035FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003600u;
     return;
 
@@ -5097,6 +5100,7 @@ label_80003604:
     ctx->pc = 0x80003604u;
     // 80003604: icbi    0, r2
     ppc_cache_control(ctx, PPC_CACHE_ICBI, 0u + ctx->gpr[2], 0x80003604u);
+    ctx->downcount -= 4;
     if (!ctx->exception) ctx->pc = 0x80003608u;
     return;
 
@@ -5104,6 +5108,7 @@ label_80003608:
     ctx->pc = 0x80003608u;
     // 80003608: mfdar    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 19, 0x80003608u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x8000360Cu;
     return;
 
@@ -5111,6 +5116,7 @@ label_8000360C:
     ctx->pc = 0x8000360Cu;
     // 8000360C: dcbi    0, r2
     ppc_cache_control(ctx, PPC_CACHE_DCBI, 0u + ctx->gpr[2], 0x8000360Cu);
+    ctx->downcount -= 5;
     if (!ctx->exception) ctx->pc = 0x80003610u;
     return;
 
@@ -5118,6 +5124,7 @@ label_80003610:
     ctx->pc = 0x80003610u;
     // 80003610: mfsprg1    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80003610u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80003614u;
     return;
 
@@ -5125,6 +5132,7 @@ label_80003614:
     ctx->pc = 0x80003614u;
     // 80003614: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003614u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003618u;
     return;
 
@@ -5132,6 +5140,7 @@ label_80003618:
     ctx->pc = 0x80003618u;
     // 80003618: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003618u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000361Cu;
     return;
 
@@ -5139,6 +5148,7 @@ label_8000361C:
     ctx->pc = 0x8000361Cu;
     // 8000361C: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x8000361Cu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003620u;
     return;
 
@@ -5423,6 +5433,7 @@ label_800036FC:
     ctx->pc = 0x800036FCu;
     // 800036FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800036FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003700u;
     return;
 
@@ -5430,6 +5441,7 @@ label_80003700:
     ctx->pc = 0x80003700u;
     // 80003700: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003700u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003704u;
     return;
 
@@ -5437,6 +5449,7 @@ label_80003704:
     ctx->pc = 0x80003704u;
     // 80003704: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003704u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003708u;
     return;
 
@@ -5751,6 +5764,7 @@ label_800037FC:
     ctx->pc = 0x800037FCu;
     // 800037FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800037FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003800u;
     return;
 
@@ -5758,6 +5772,7 @@ label_80003800:
     ctx->pc = 0x80003800u;
     // 80003800: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003800u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003804u;
     return;
 
@@ -5765,6 +5780,7 @@ label_80003804:
     ctx->pc = 0x80003804u;
     // 80003804: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003804u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003808u;
     return;
 
@@ -6079,6 +6095,7 @@ label_800038FC:
     ctx->pc = 0x800038FCu;
     // 800038FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800038FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003900u;
     return;
 
@@ -6086,6 +6103,7 @@ label_80003900:
     ctx->pc = 0x80003900u;
     // 80003900: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003900u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003904u;
     return;
 
@@ -6093,6 +6111,7 @@ label_80003904:
     ctx->pc = 0x80003904u;
     // 80003904: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003904u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003908u;
     return;
 
@@ -6407,6 +6426,7 @@ label_800039FC:
     ctx->pc = 0x800039FCu;
     // 800039FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800039FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003A00u;
     return;
 
@@ -6414,6 +6434,7 @@ label_80003A00:
     ctx->pc = 0x80003A00u;
     // 80003A00: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003A00u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003A04u;
     return;
 
@@ -6421,6 +6442,7 @@ label_80003A04:
     ctx->pc = 0x80003A04u;
     // 80003A04: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003A04u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003A08u;
     return;
 
@@ -6735,6 +6757,7 @@ label_80003AFC:
     ctx->pc = 0x80003AFCu;
     // 80003AFC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003AFCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003B00u;
     return;
 
@@ -6742,6 +6765,7 @@ label_80003B00:
     ctx->pc = 0x80003B00u;
     // 80003B00: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003B00u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003B04u;
     return;
 
@@ -6749,6 +6773,7 @@ label_80003B04:
     ctx->pc = 0x80003B04u;
     // 80003B04: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003B04u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003B08u;
     return;
 
@@ -7063,6 +7088,7 @@ label_80003BFC:
     ctx->pc = 0x80003BFCu;
     // 80003BFC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003BFCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003C00u;
     return;
 
@@ -7070,6 +7096,7 @@ label_80003C00:
     ctx->pc = 0x80003C00u;
     // 80003C00: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003C00u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003C04u;
     return;
 
@@ -7077,6 +7104,7 @@ label_80003C04:
     ctx->pc = 0x80003C04u;
     // 80003C04: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003C04u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003C08u;
     return;
 
@@ -7391,6 +7419,7 @@ label_80003CFC:
     ctx->pc = 0x80003CFCu;
     // 80003CFC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003CFCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003D00u;
     return;
 
@@ -7398,6 +7427,7 @@ label_80003D00:
     ctx->pc = 0x80003D00u;
     // 80003D00: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80003D00u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003D04u;
     return;
 
@@ -7405,6 +7435,7 @@ label_80003D04:
     ctx->pc = 0x80003D04u;
     // 80003D04: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80003D04u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80003D08u;
     return;
 
@@ -8359,6 +8390,7 @@ label_80003FFC:
     ctx->pc = 0x80003FFCu;
     // 80003FFC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80003FFCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004000u;
     return;
 
@@ -8366,6 +8398,7 @@ label_80004000:
     ctx->pc = 0x80004000u;
     // 80004000: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004000u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004004u;
     return;
 
@@ -8373,6 +8406,7 @@ label_80004004:
     ctx->pc = 0x80004004u;
     // 80004004: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004004u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004008u;
     return;
 
@@ -8687,6 +8721,7 @@ label_800040FC:
     ctx->pc = 0x800040FCu;
     // 800040FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800040FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004100u;
     return;
 
@@ -8694,6 +8729,7 @@ label_80004100:
     ctx->pc = 0x80004100u;
     // 80004100: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004100u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004104u;
     return;
 
@@ -8701,6 +8737,7 @@ label_80004104:
     ctx->pc = 0x80004104u;
     // 80004104: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004104u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004108u;
     return;
 
@@ -9015,6 +9052,7 @@ label_800041FC:
     ctx->pc = 0x800041FCu;
     // 800041FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800041FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004200u;
     return;
 
@@ -9022,6 +9060,7 @@ label_80004200:
     ctx->pc = 0x80004200u;
     // 80004200: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004200u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004204u;
     return;
 
@@ -9029,6 +9068,7 @@ label_80004204:
     ctx->pc = 0x80004204u;
     // 80004204: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004204u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004208u;
     return;
 
@@ -9385,6 +9425,7 @@ label_8000431C:
     ctx->pc = 0x8000431Cu;
     // 8000431C: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x8000431Cu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004320u;
     return;
 
@@ -9392,6 +9433,7 @@ label_80004320:
     ctx->pc = 0x80004320u;
     // 80004320: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004320u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004324u;
     return;
 
@@ -9399,6 +9441,7 @@ label_80004324:
     ctx->pc = 0x80004324u;
     // 80004324: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004324u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004328u;
     return;
 
@@ -9458,6 +9501,7 @@ label_80004350:
     ctx->pc = 0x80004350u;
     // 80004350: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004350u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004354u;
     return;
 
@@ -9465,6 +9509,7 @@ label_80004354:
     ctx->pc = 0x80004354u;
     // 80004354: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004354u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004358u;
     return;
 
@@ -9472,6 +9517,7 @@ label_80004358:
     ctx->pc = 0x80004358u;
     // 80004358: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004358u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000435Cu;
     return;
 
@@ -9681,6 +9727,7 @@ label_800043FC:
     ctx->pc = 0x800043FCu;
     // 800043FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800043FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004400u;
     return;
 
@@ -9694,6 +9741,7 @@ label_80004404:
     ctx->pc = 0x80004404u;
     // 80004404: mtsprg2    r2
     ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004404u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004408u;
     return;
 
@@ -9758,6 +9806,7 @@ label_80004428:
     ctx->pc = 0x80004428u;
     // 80004428: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004428u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000442Cu;
     return;
 
@@ -9765,6 +9814,7 @@ label_8000442C:
     ctx->pc = 0x8000442Cu;
     // 8000442C: mfsprg2    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000442Cu);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80004430u;
     return;
 
@@ -9778,6 +9828,7 @@ label_80004434:
     ctx->pc = 0x80004434u;
     // 80004434: mfsprg1    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004434u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80004438u;
     return;
 
@@ -9785,6 +9836,7 @@ label_80004438:
     ctx->pc = 0x80004438u;
     // 80004438: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004438u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000443Cu;
     return;
 
@@ -9792,6 +9844,7 @@ label_8000443C:
     ctx->pc = 0x8000443Cu;
     // 8000443C: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000443Cu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004440u;
     return;
 
@@ -9799,6 +9852,7 @@ label_80004440:
     ctx->pc = 0x80004440u;
     // 80004440: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004440u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004444u;
     return;
 
@@ -10038,6 +10092,7 @@ label_800044FC:
     ctx->pc = 0x800044FCu;
     // 800044FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800044FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004500u;
     return;
 
@@ -10051,6 +10106,7 @@ label_80004504:
     ctx->pc = 0x80004504u;
     // 80004504: mtsprg2    r2
     ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004504u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004508u;
     return;
 
@@ -10115,6 +10171,7 @@ label_80004528:
     ctx->pc = 0x80004528u;
     // 80004528: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004528u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000452Cu;
     return;
 
@@ -10122,6 +10179,7 @@ label_8000452C:
     ctx->pc = 0x8000452Cu;
     // 8000452C: mfsprg2    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000452Cu);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80004530u;
     return;
 
@@ -10135,6 +10193,7 @@ label_80004534:
     ctx->pc = 0x80004534u;
     // 80004534: mfsprg1    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004534u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80004538u;
     return;
 
@@ -10142,6 +10201,7 @@ label_80004538:
     ctx->pc = 0x80004538u;
     // 80004538: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004538u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000453Cu;
     return;
 
@@ -10149,6 +10209,7 @@ label_8000453C:
     ctx->pc = 0x8000453Cu;
     // 8000453C: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000453Cu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004540u;
     return;
 
@@ -10156,6 +10217,7 @@ label_80004540:
     ctx->pc = 0x80004540u;
     // 80004540: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004540u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004544u;
     return;
 
@@ -10395,6 +10457,7 @@ label_800045FC:
     ctx->pc = 0x800045FCu;
     // 800045FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800045FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004600u;
     return;
 
@@ -10408,6 +10471,7 @@ label_80004604:
     ctx->pc = 0x80004604u;
     // 80004604: mtsprg2    r2
     ppc_mtspr(ctx, 274, ctx->gpr[2], 0x80004604u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004608u;
     return;
 
@@ -10472,6 +10536,7 @@ label_80004628:
     ctx->pc = 0x80004628u;
     // 80004628: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004628u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000462Cu;
     return;
 
@@ -10479,6 +10544,7 @@ label_8000462C:
     ctx->pc = 0x8000462Cu;
     // 8000462C: mfsprg2    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 274, 0x8000462Cu);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80004630u;
     return;
 
@@ -10492,6 +10558,7 @@ label_80004634:
     ctx->pc = 0x80004634u;
     // 80004634: mfsprg1    r2
     ctx->gpr[2] = ppc_mfspr(ctx, 273, 0x80004634u);
+    ctx->downcount -= 1;
     if (!ctx->exception) ctx->pc = 0x80004638u;
     return;
 
@@ -10499,6 +10566,7 @@ label_80004638:
     ctx->pc = 0x80004638u;
     // 80004638: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004638u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x8000463Cu;
     return;
 
@@ -10506,6 +10574,7 @@ label_8000463C:
     ctx->pc = 0x8000463Cu;
     // 8000463C: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x8000463Cu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004640u;
     return;
 
@@ -10513,6 +10582,7 @@ label_80004640:
     ctx->pc = 0x80004640u;
     // 80004640: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004640u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004644u;
     return;
 
@@ -10752,6 +10822,7 @@ label_800046FC:
     ctx->pc = 0x800046FCu;
     // 800046FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800046FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004700u;
     return;
 
@@ -10759,6 +10830,7 @@ label_80004700:
     ctx->pc = 0x80004700u;
     // 80004700: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004700u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004704u;
     return;
 
@@ -10766,6 +10838,7 @@ label_80004704:
     ctx->pc = 0x80004704u;
     // 80004704: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004704u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004708u;
     return;
 
@@ -11080,6 +11153,7 @@ label_800047FC:
     ctx->pc = 0x800047FCu;
     // 800047FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800047FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004800u;
     return;
 
@@ -11087,6 +11161,7 @@ label_80004800:
     ctx->pc = 0x80004800u;
     // 80004800: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004800u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004804u;
     return;
 
@@ -11094,6 +11169,7 @@ label_80004804:
     ctx->pc = 0x80004804u;
     // 80004804: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004804u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004808u;
     return;
 
@@ -11728,6 +11804,7 @@ label_800049FC:
     ctx->pc = 0x800049FCu;
     // 800049FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800049FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004A00u;
     return;
 
@@ -11735,6 +11812,7 @@ label_80004A00:
     ctx->pc = 0x80004A00u;
     // 80004A00: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004A00u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004A04u;
     return;
 
@@ -11742,6 +11820,7 @@ label_80004A04:
     ctx->pc = 0x80004A04u;
     // 80004A04: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004A04u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004A08u;
     return;
 
@@ -12056,6 +12135,7 @@ label_80004AFC:
     ctx->pc = 0x80004AFCu;
     // 80004AFC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004AFCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004B00u;
     return;
 
@@ -12063,6 +12143,7 @@ label_80004B00:
     ctx->pc = 0x80004B00u;
     // 80004B00: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80004B00u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004B04u;
     return;
 
@@ -12070,6 +12151,7 @@ label_80004B04:
     ctx->pc = 0x80004B04u;
     // 80004B04: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80004B04u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80004B08u;
     return;
 
@@ -13664,6 +13746,7 @@ label_80004FFC:
     ctx->pc = 0x80004FFCu;
     // 80004FFC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x80004FFCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005000u;
     return;
 
@@ -13671,6 +13754,7 @@ label_80005000:
     ctx->pc = 0x80005000u;
     // 80005000: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005000u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005004u;
     return;
 
@@ -13678,6 +13762,7 @@ label_80005004:
     ctx->pc = 0x80005004u;
     // 80005004: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005004u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005008u;
     return;
 
@@ -13992,6 +14077,7 @@ label_800050FC:
     ctx->pc = 0x800050FCu;
     // 800050FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800050FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005100u;
     return;
 
@@ -13999,6 +14085,7 @@ label_80005100:
     ctx->pc = 0x80005100u;
     // 80005100: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005100u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005104u;
     return;
 
@@ -14006,6 +14093,7 @@ label_80005104:
     ctx->pc = 0x80005104u;
     // 80005104: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005104u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005108u;
     return;
 
@@ -14320,6 +14408,7 @@ label_800051FC:
     ctx->pc = 0x800051FCu;
     // 800051FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800051FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005200u;
     return;
 
@@ -14327,6 +14416,7 @@ label_80005200:
     ctx->pc = 0x80005200u;
     // 80005200: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005200u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005204u;
     return;
 
@@ -14334,6 +14424,7 @@ label_80005204:
     ctx->pc = 0x80005204u;
     // 80005204: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005204u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005208u;
     return;
 
@@ -14648,6 +14739,7 @@ label_800052FC:
     ctx->pc = 0x800052FCu;
     // 800052FC: mtsprg1    r2
     ppc_mtspr(ctx, 273, ctx->gpr[2], 0x800052FCu);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005300u;
     return;
 
@@ -14655,6 +14747,7 @@ label_80005300:
     ctx->pc = 0x80005300u;
     // 80005300: mtsprg2    r3
     ppc_mtspr(ctx, 274, ctx->gpr[3], 0x80005300u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005304u;
     return;
 
@@ -14662,6 +14755,7 @@ label_80005304:
     ctx->pc = 0x80005304u;
     // 80005304: mtsprg3    r4
     ppc_mtspr(ctx, 275, ctx->gpr[4], 0x80005304u);
+    ctx->downcount -= 2;
     if (!ctx->exception) ctx->pc = 0x80005308u;
     return;
 

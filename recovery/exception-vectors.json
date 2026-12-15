@@ -1,0 +1,12 @@
+{
+  "captured_by": "native recovered-C bootstrap before the first unsupported hardware write",
+  "source_main_dol_sha256": "a4c317324e6ca542b98c22fc0cc884abc8bc40c67c1fe3b81cf4bd06c7b0753a",
+  "virtual_start": "0x80000100",
+  "virtual_end": "0x80001800",
+  "sha256": "7372ec606f42cd5026a25cc3a5f2d2adc0d8fb948e540b012cb7a1f04e3d0f28",
+  "capture_boundary": {
+    "pc": "0x80140170",
+    "hardware_address": "0xcc003004",
+    "value": "0x000000f0"
+  }
+}
