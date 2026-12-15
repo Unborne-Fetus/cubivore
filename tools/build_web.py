@@ -23,7 +23,7 @@ flags=['ENABLE_GENERIC=ON','ENABLE_HEADLESS=ON','ENABLE_QT=OFF','ENABLE_NOGUI=OF
  'USE_RETRO_ACHIEVEMENTS=OFF','ENABLE_ANALYTICS=OFF','ENCODE_FRAMEDUMPS=OFF',
  'ENABLE_SDL=OFF','USE_SYSTEM_LIBS=OFF','datadir=/dolphin-data',
  'CMAKE_C_FLAGS=-pthread','CMAKE_CXX_FLAGS=-pthread']
-run('emcmake','cmake','-S',str(platform/'dolphin'),'-B',str(platform/'build'),'-G','Ninja',
+run('emcmake','cmake','--fresh','-S',str(platform/'dolphin'),'-B',str(platform/'build'),'-G','Ninja',
  '-DCMAKE_BUILD_TYPE=Release',f'-DCMAKE_PROJECT_dolphin-emu_INCLUDE={runtime}/cmake/inject.cmake',
  f'-DCUBIVORE_SOURCE_DIR={ROOT}',*[f'-D{x}' for x in flags])
 # Check the version-sensitive hardware adapter before compiling millions of
@@ -46,4 +46,16 @@ for name in ['gpu.js','shaders.js','shared.js','memory-card.js']:
 shutil.copytree(runtime/'audio',site/'audio',dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns('*.cpp','*.h'))
 shutil.copy2(platform/'aot-policy.json',site/'aot-policy.json')
+shutil.copy2(ROOT/'CREDITS.md',site/'CREDITS.md')
+licenses=site/'licenses'
+licenses.mkdir(exist_ok=True)
+shutil.copy2(ROOT/'native/cpu/LICENSE',licenses/'DolRecomp-GPL3.txt')
+shutil.copy2(platform/'upstream/LICENSE',licenses/'WebGPU-platform-GPL2.txt')
+for tree in [platform/'dolphin/Externals',platform/'dolphin/Source']:
+ for path in tree.rglob('*'):
+  if path.is_file() and path.name.lower().startswith(('license','copying','copyright')):
+   destination=licenses/'Dolphin'/path.relative_to(platform/'dolphin')
+   destination.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copy2(path,destination)
+shutil.copy2(platform/'dolphin/COPYING',licenses/'Dolphin-COPYING.txt')
 print(f'Web build staged in {site}; copy the generated assets.cva here for a complete player.')

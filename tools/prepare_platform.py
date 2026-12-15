@@ -77,12 +77,12 @@ def main():
     injection.write_text(injection.read_text()+'\nset(CUBIVORE_BUILD_DIAGNOSTIC OFF CACHE BOOL "" FORCE)\nadd_subdirectory("${CUBIVORE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/cubivore")\n')
     main_cpp=runtime/'src/main.cpp'
     text=main_cpp.read_text().replace('#include "Core/Boot/Boot.h"',
-        '#include "Core/Boot/Boot.h"\n#include "Core/Boot/DolReader.h"')
+        '#include "Core/Boot/Boot.h"\n#include "Core/Boot/DolReader.h"\n#include "DiscIO/Enums.h"')
     text=text.replace('int cpu_core = 0;', 'int cpu_core = 6;')
     text=text.replace('std::string backend = "Software Renderer";', 'std::string backend = "WebGPU";')
     text=text.replace('s_opt.cpu_core = std::atoi(value.c_str());','s_opt.cpu_core = 6;')
     text=text.replace('Config::SetBase(Config::MAIN_SKIP_IPL, true);',
-        'Config::SetBase(Config::MAIN_SKIP_IPL, true);\n  Config::SetBase(Config::MAIN_DEFAULT_ISO, std::string("/game/sys/main.dol"));')
+        'Config::SetBase(Config::MAIN_SKIP_IPL, true);\n  Config::SetBase(Config::MAIN_FALLBACK_REGION, DiscIO::Region::NTSC_U);\n  Config::SetBase(Config::MAIN_DEFAULT_ISO, std::string("/game/sys/main.dol"));')
     text=text.replace('auto boot = BootParameters::GenerateFromFile(path);',
         'auto boot = std::make_unique<BootParameters>(BootParameters::Executable{path, std::make_unique<DolReader>(path)});')
     main_cpp.write_text(text)
@@ -97,6 +97,11 @@ def main():
         disabled += disable_methods(path,'CBoot')
     if len(disabled)<200:
         raise RuntimeError(f'Unexpected interpreter surface: only {len(disabled)} methods disabled')
+    public_handlers=set(re.findall(r'static void (\w+)\(Interpreter& interpreter, UGeckoInstruction inst\)',
+                                  (cpu/'Interpreter/Interpreter.h').read_text()))
+    disabled_names={entry.split(':')[1] for entry in disabled}
+    if public_handlers-disabled_names:
+        raise RuntimeError(f'CPU handlers left executable: {sorted(public_handlers-disabled_names)}')
     manifest={'hardware_platform':PLATFORM,'hardware_sdk':DOLPHIN,
               'excluded_sources':['src/WasmJit.cpp'],'disabled_powerpc_methods':disabled,
               'cpu_execution':'cubivore_dispatch -> fixed generated C only'}

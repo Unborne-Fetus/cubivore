@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 #include "DiscIO/Volume.h"
+#include "DiscIO/VolumeDisc.h"
 #include "Core/CoreTiming.h"
 #include "Core/HW/CPU.h"
 #include "Core/HW/GPFifo.h"
@@ -54,6 +55,8 @@ public:
    m_guest.cache_control=HookCacheControl;
    gcw::g_shared.jit_blocks=0;gcw::g_shared.jit_modules=1;
    gcw::g_shared.jit_fallback_ops=0;
+   gcw::g_shared.dbg_pc_ptr=static_cast<u32>(reinterpret_cast<uintptr_t>(&m_guest.pc));
+   gcw::g_shared.dbg_ram_ptr=static_cast<u32>(reinterpret_cast<uintptr_t>(m_guest.ram));
    return true;
  }
  void Shutdown() override {m_cache.Shutdown();}
