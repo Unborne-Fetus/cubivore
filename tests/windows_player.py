@@ -20,10 +20,18 @@ async def main():
         page=browser.contexts[0].pages[0]
         page.on('console',lambda message:messages.append(message.type+': '+message.text))
         page.on('pageerror',lambda error:messages.append('PAGE ERROR: '+str(error)))
+        async def wait(expression,seconds):
+            # Poll through the debugger. A page-side polling function uses eval,
+            # which the shipped application's Content Security Policy rejects.
+            deadline=asyncio.get_running_loop().time()+seconds
+            while asyncio.get_running_loop().time()<deadline:
+                if await page.evaluate(expression):return
+                await asyncio.sleep(.25)
+            raise TimeoutError(f'Player condition did not become true: {expression}')
         try:
-            await page.wait_for_function('crossOriginIsolated && document.getElementById("play") && !document.getElementById("play").disabled',timeout=30000)
+            await wait('crossOriginIsolated && document.getElementById("play") && !document.getElementById("play").disabled',30)
             await page.locator('#play').click()
-            await page.wait_for_function('window.cubivore?.frames >= 30',timeout=120000)
+            await wait('window.cubivore?.frames >= 30',120)
             result=await page.evaluate('''()=>{const c=window.cubivore,u=new Uint32Array(c.heap),v=new DataView(c.heap),s=c.shared;return {isolated:crossOriginIsolated,frames:c.frames,backend:c.backend,pc:u[u[(s+268)>>2]>>2].toString(16),seconds:v.getFloat64(s+168,true),speed:v.getFloat32(s+160,true),interpreterCalls:u[(s+228)>>2],log:document.getElementById('log').textContent};}''')
             await page.locator('#game').screenshot(path=str(output/'game.png'),timeout=30000)
             from PIL import Image
