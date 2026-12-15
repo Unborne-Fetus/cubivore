@@ -1,14 +1,21 @@
 # Cubivore native reconstruction
 
-The target is a standalone Windows game and a browser player, both built from
-recovered C with automatic assets and saves. Work stays on `main`.
+[Play in the browser (private)](https://cubivore-player.r4f86c2gzg.chatgpt.site) · [Windows download](https://github.com/Unborne-Fetus/cubivore/releases/download/v0.1.0-alpha.1/Cubivore-Windows-x64.zip)
 
-**This is not a playable port yet.** The recovered CPU code compiles and executes
-the original startup. The current diagnostic stops at the first unimplemented
-hardware service: the processor-interface interrupt-mask write at `0xcc003004`.
-The browser/Windows hardware adapter and player interface are under integration.
-Full startup, graphics, audio, input, and saving still need gameplay verification
-before either target can be released as a game.
+This early port builds the original game from recovered C. The portable Windows
+application and browser player include the game data and configure their own
+saves. Players do not select a ROM, install an emulator, or configure a server.
+All changes stay on `main`.
+
+Windows: extract the download and open **Cubivore.exe**. Browser: open the play
+link and choose **Play Cubivore**. The hosted player is currently owner-private.
+A recent desktop browser with WebGPU is recommended; software rendering is
+available automatically but runs more slowly.
+
+The original title, menus, character creation, and opening scenes run in the
+browser. The Windows package passes a real game-frame test. This is an alpha;
+a complete playthrough is not yet verified. See [RELEASE_NOTES.md](RELEASE_NOTES.md)
+for validation and current limitations.
 
 The USA revision-0 executable (`GCVEEB`) is translated into 110 editable C chunks
 under `native/recompiled/`. DolRecomp decoded 448,040 word slots: 446,397 known

@@ -1,4 +1,4 @@
-name: Publish verified Cubivore player
+name: Publish verified Cubivore downloads
 on:
   workflow_dispatch:
     inputs:
@@ -9,32 +9,15 @@ on:
         description: Release tag
         required: true
         default: v0.1.0-alpha.1
-      setup_only:
-        description: Configure hosting without publishing a build
-        type: boolean
-        required: false
-        default: false
 permissions:
   contents: write
   actions: read
-  pages: write
-  id-token: write
 concurrency:
   group: cubivore-publication
   cancel-in-progress: false
 jobs:
-  setup:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
   stage:
-    needs: setup
-    if: inputs.setup_only != true
     runs-on: ubuntu-latest
-    outputs:
-      page_url: ${{ steps.pages.outputs.base_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,21 +48,9 @@ jobs:
           (cd dist/web && zip -q -r ../packages/Cubivore-Web.zip .)
           cd dist/packages
           sha256sum Cubivore-Windows-x64.zip Cubivore-Web.zip > SHA256SUMS.txt
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/web
       - name: Publish game downloads
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
           gh release create "$RELEASE_VERSION" dist/packages/* --target "$GITHUB_SHA" --prerelease --title "Cubivore $RELEASE_VERSION" --notes-file RELEASE_NOTES.md
-  deploy:
-    needs: stage
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deploy
