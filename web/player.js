@@ -3,6 +3,15 @@ import {GpuRenderer,initGPU} from './gpu.js';
 import {attachAudio,unlockAudio,setMuted} from './audio/audio.js';
 const $=id=>document.getElementById(id);
 let worker,heap,shared,gpu,backend='WebGPU',started=false,frames=0,lastSequence=0;
+let stopResolve;
+globalThis.cubivoreStop=()=>{
+ if(!worker || !heap)return Promise.resolve();
+ const words=new Int32Array(heap);
+ Atomics.store(words,(shared+S.ABORT_WAIT)>>2,1);
+ Atomics.notify(words,(shared+S.SW_ACK)>>2);Atomics.notify(words,(shared+S.FRAMES_DONE)>>2);
+ worker.postMessage({t:'stop'});
+ return new Promise(resolve=>{stopResolve=resolve;setTimeout(resolve,9500);});
+};
 const keys={},touch={},pad=new Float32Array(32);
 const bindings={ArrowUp:'MU',ArrowDown:'MD',ArrowLeft:'ML',ArrowRight:'MR',KeyX:'A',KeyZ:'B',KeyS:'X',KeyA:'Y',KeyQ:'L',KeyW:'R',KeyD:'Z',Enter:'Start',KeyI:'CU',KeyK:'CD',KeyJ:'CL',KeyL:'CR',KeyT:'DU',KeyG:'DD',KeyF:'DL',KeyH:'DR'};
 const index=Object.fromEntries(S.PAD_INPUTS.map((name,i)=>[name,i]));
@@ -28,7 +37,8 @@ async function boot(){
   worker.onerror=error=>fail(error.message);
   worker.onmessage=async event=>{
    const m=event.data;
-   if(m.t==='memory'){
+   if(m.t==='stopped' || m.t==='stop-error'){stopResolve?.();if(m.s)log(m.s);}
+   else if(m.t==='memory'){
     heap=m.buffer;shared=m.shared;attachAudio(heap,m.audio);
     try{
      const device=await initGPU();new Uint32Array(heap)[(shared+S.GPU_CAPS)>>2]=device.dualSrc?1:0;

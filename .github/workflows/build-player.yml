@@ -13,11 +13,19 @@ jobs:
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    env:
+      EM_COMPILER_WRAPPER: ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
     steps:
       - uses: actions/checkout@v4
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '7.0.1'
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: cubivore-emsdk701
+          max-size: 2G
       - uses: actions/cache/restore@v4
         with:
           path: build/platform/build
@@ -34,3 +42,25 @@ jobs:
         with:
           name: Cubivore-Player-Development-Web
           path: dist/web/
+  windows:
+    needs: web
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Cubivore-Player-Development-Web
+          path: dist/web
+      - run: python tools/package_windows.py
+      - name: Check portable application and storage origin
+        shell: pwsh
+        run: |
+          $env:CUBIVORE_PACKAGE_SMOKE = "$pwd\dist\windows-smoke.json"
+          $app = Start-Process -FilePath "$pwd\dist\windows\Cubivore\Cubivore.exe" -PassThru -Wait
+          Get-Content $env:CUBIVORE_PACKAGE_SMOKE
+          if ($app.ExitCode -ne 0) { throw "Portable application smoke check failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cubivore-Player-Development-Windows-x64
+          path: dist/windows/Cubivore/

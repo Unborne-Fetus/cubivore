@@ -1,12 +1,22 @@
 import createCubivore from './cubivore.js';
 import {restoreMemoryCard} from './memory-card.js';
 const post=m=>self.postMessage(m);
-let M,hostReady=false,dataReady=false,reported=false;
+let M,hostReady=false,dataReady=false,reported=false,flushCards=async()=>{};
 const ready=()=>{if(M && hostReady && dataReady && !reported){reported=true;post({t:'ready'});}};
 const command=text=>{const ptr=M.stringToNewUTF8(text);M._gc_command(ptr);M._free(ptr);};
 self.onmessage=event=>{
  if(event.data.t==='boot' && reported){command('set backend '+event.data.backend);command('boot /game/sys/main.dol');}
- if(event.data.t==='stop' && M)command('stop');
+ if(event.data.t==='stop' && M){
+  void (async()=>{
+   command('stop');const deadline=Date.now()+8000;
+   await new Promise(r=>setTimeout(r,400));
+   while(Atomics.load(new Uint32Array(M.wasmMemory.buffer),(M._gc_shared()+148)>>2)!==100){
+    if(Date.now()>deadline)throw Error('Save flush timed out');
+    await new Promise(r=>setTimeout(r,50));
+   }
+   await flushCards();post({t:'stopped'});
+  })().catch(error=>post({t:'stop-error',s:String(error)}));
+ }
 };
 async function mountAssets(){
  post({t:'status',s:'Loading the world…'});
@@ -38,9 +48,9 @@ createCubivore({wasmMemory,
  onAbort:reason=>post({t:'fatal',s:'The player stopped: '+reason}),
 }).then(async mod=>{
  M=mod;
- await restoreMemoryCard(M.FS,self.indexedDB,{writable:true,
+ flushCards=await restoreMemoryCard(M.FS,self.indexedDB,{writable:true,
   saved:()=>post({t:'saved'}),failed:error=>post({t:'save-error',s:String(error)})
- }).catch(error=>post({t:'save-error',s:String(error)}));
+ }).catch(error=>{post({t:'save-error',s:String(error)});return async()=>{};});
  post({t:'memory',buffer:M.wasmMemory.buffer,shared:M._gc_shared(),audio:M._gc_audio()});
  await mountAssets();
 }).catch(error=>post({t:'fatal',s:error.message || String(error)}));

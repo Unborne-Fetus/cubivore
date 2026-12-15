@@ -26,6 +26,11 @@ flags=['ENABLE_GENERIC=ON','ENABLE_HEADLESS=ON','ENABLE_QT=OFF','ENABLE_NOGUI=OF
 run('emcmake','cmake','-S',str(platform/'dolphin'),'-B',str(platform/'build'),'-G','Ninja',
  '-DCMAKE_BUILD_TYPE=Release',f'-DCMAKE_PROJECT_dolphin-emu_INCLUDE={runtime}/cmake/inject.cmake',
  f'-DCUBIVORE_SOURCE_DIR={ROOT}',*[f'-D{x}' for x in flags])
+# Check the version-sensitive hardware adapter before compiling millions of
+# generated game-code lines. Ninja still supplies its real generated headers.
+targets=subprocess.check_output(['ninja','-C',str(platform/'build'),'-t','targets','all'],text=True)
+adapter=next(line.split(': ')[0] for line in targets.splitlines() if 'CubivoreAotCore.cpp.o:' in line)
+run('cmake','--build',str(platform/'build'),'--target',adapter,'--parallel',args.parallel)
 run('cmake','--build',str(platform/'build'),'--target','gcweb','--parallel',args.parallel)
 site=ROOT/'dist/web'
 site.mkdir(parents=True,exist_ok=True)
