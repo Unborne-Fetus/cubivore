@@ -1,5 +1,5 @@
 const {createHash}=require('node:crypto');
-const endpoint='https://crackshot-playtest-inbox.r4f86c2gzg.chatgpt.site/v1/game-reports/cubivore';
+const endpoint='https://project-desk-game-api.r4f86c2gzg.chatgpt.site/v1/game-reports/cubivore';
 const allowedKeys=['category','description','format','game_id','id','platform','stage','title','type','version'].sort().join(',');
 function validReport(body){
  if(typeof body!=='string'||Buffer.byteLength(body)>8192)return false;

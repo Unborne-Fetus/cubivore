@@ -1,4 +1,4 @@
-const endpoint='https://crackshot-playtest-inbox.r4f86c2gzg.chatgpt.site/v1/game-reports/cubivore';
+const endpoint='https://project-desk-game-api.r4f86c2gzg.chatgpt.site/v1/game-reports/cubivore';
 const categories=['controls','visuals','performance','audio','save','crash','score','other'];
 const hex=bytes=>[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
 export function makeReport(platform,version,category,text) {
